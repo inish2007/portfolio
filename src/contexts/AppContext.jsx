@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { AppContext } from './useApp';
 
 export const AppProvider = ({ children }) => {
-  const [booted, setBooted] = useState(false);
+  const [booted, setBooted] = useState(true);
   const [nebulaOpen, setNebulaOpen] = useState(false);
   const [nebulaMessage, setNebulaMessage] = useState('');
   const [activeSection, setActiveSection] = useState('hero');
-  const [lowPowerMode, setLowPowerMode] = useState(false);
+  const [lowPowerMode, setLowPowerMode] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const nebulaTimer = useRef(null);
 
   const triggerNebula = (message) => {
@@ -19,8 +21,7 @@ export const AppProvider = ({ children }) => {
   const toggleLowPower = () => {
     setLowPowerMode(prev => {
       const next = !prev;
-      // Trigger notification using the next state
-      triggerNebula(next ? 'Low power mode activated. Core graphics offline.' : 'Visual animations enabled. Core graphics online.');
+      triggerNebula(next ? 'Reduced motion enabled for better performance.' : 'Full visual effects enabled.');
       return next;
     });
   };
