@@ -1,136 +1,145 @@
 import { useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'framer-motion';
-import { ExternalLink, Shield, X, Zap } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
+import { GithubIcon } from '../components/SocialIcons';
 
-const Github = ({ size = 24, ...props }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-  </svg>
-);
-
-const MISSIONS = [
+const PROJECTS = [
   {
-    id: '001',
-    name: 'BILLING MACHINE SYSTEM',
-    category: 'Business Software',
-    status: 'Completed',
-    statusColor: '#00D4FF',
-    brief: 'Developed a comprehensive billing system to streamline business operations and improve transaction management with real-time inventory tracking.',
+    id: 'billing-system',
+    category: 'Full-Stack / Desktop App',
+    year: '2024',
+    title: 'Billing Machine System',
+    problem: 'Manual shop billing led to slow checkouts, calculation mistakes, and untracked inventory.',
+    description:
+      'Built an end-to-end billing and inventory desktop application that automates invoicing, tax calculations, and real-time stock updates using a relational SQL backend.',
+    highlights: [
+      'Reduced manual billing errors by ~40% with automated validation and SQL transaction integrity.',
+      'Designed real-time inventory tracking so stock counts stay accurate after every invoice.',
+    ],
+    decision:
+      'Chose Python + SQL + Tkinter for lightweight offline reliability on older retail hardware with zero hosting cost.',
     tech: ['Python', 'SQL', 'Tkinter'],
-    threat: 'LOW',
     github: 'https://github.com/inish2007',
     demo: null,
-    year: '2024',
-    impact: 'Reduced billing errors by 40%',
   },
   {
-    id: '002',
-    name: 'SHOP BUSINESS WEBSITE',
+    id: 'shop-website',
     category: 'Web Development',
-    status: 'Completed',
-    statusColor: '#00D4FF',
-    brief: 'Created a professional business website designed to improve online presence, enhance customer engagement, and showcase products effectively.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    threat: 'LOW',
+    year: '2024',
+    title: 'Local Business Storefront Website',
+    problem: 'A local retail business lacked an online presence for customers to discover products and reach out.',
+    description:
+      'Designed and built a fast, mobile-responsive business website showcasing products, store information, and direct inquiry paths with clean SEO structure.',
+    highlights: [
+      'Optimized for mobile-first browsing with lightweight semantic HTML, CSS, and vanilla JS.',
+      'Improved online discoverability and streamlined customer inquiries for the business owner.',
+    ],
+    decision:
+      'Skipped heavy frameworks in favor of semantic HTML/CSS/JS so the site loads in under a second on low-bandwidth mobile connections.',
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
     github: 'https://github.com/inish2007',
     demo: null,
-    year: '2024',
-    impact: 'Enhanced digital presence for local business',
   },
   {
-    id: '003',
-    name: 'INISH OS PORTFOLIO',
-    category: 'Personal Brand',
-    status: 'Active Development',
-    statusColor: '#FF4FD8',
-    brief: 'Building a futuristic AI-powered portfolio experience combining RPG progression systems, space exploration aesthetics, and advanced holographic UI design.',
-    tech: ['React', 'Vite', 'Three.js', 'Framer Motion', 'Tailwind'],
-    threat: 'NONE',
-    github: 'https://github.com/inish2007',
-    demo: null,
+    id: 'developer-portfolio',
+    category: 'Frontend Engineering',
     year: '2026',
-    impact: 'Differentiates portfolio from standard student sites',
+    title: 'Personal Engineering Portfolio',
+    problem: 'Consolidated two duplicate portfolios into one fast, accessible, recruiter-friendly site.',
+    description:
+      'Engineered a modern React 19 + Vite + Tailwind CSS portfolio featuring instant first-screen positioning, structured project case studies, SEO metadata, and a working EmailJS contact flow.',
+    highlights: [
+      'Removed heavy blocking boot screens and 3D hero payloads to keep load times fast on mobile.',
+      'Added full SEO metadata, Open Graph social preview banner, sitemap, and resume download.',
+    ],
+    decision:
+      'Prioritized a 2-font typographic system (Inter + JetBrains Mono) and clear hierarchy so recruiters can scan the site in 30 seconds.',
+    tech: ['React 19', 'Vite', 'Tailwind CSS', 'Framer Motion', 'EmailJS'],
+    github: 'https://github.com/inish2007/portfolio',
+    demo: 'https://portfolio-inishkumar.vercel.app/',
   },
 ];
 
-function MissionModal({ mission, onClose }) {
+function CaseStudyModal({ project, onClose }) {
   return (
     <motion.div
-      className="fixed inset-0 z-[9990] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-study-title"
     >
-      <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm" />
       <motion.div
-        className="relative w-full max-w-2xl rounded-2xl glass-card p-6 hud-border sm:p-8"
-        initial={{ scale: 0.85, y: 30 }}
-        animate={{ scale: 1, y: 0 }}
-        exit={{ scale: 0.85, y: 30 }}
-        onClick={(event) => event.stopPropagation()}
-        style={{ border: '1px solid rgba(0,212,255,0.4)' }}
+        className="relative w-full max-w-2xl rounded-2xl border border-slate-700/80 bg-[#0b1020] p-6 shadow-2xl sm:p-8"
+        initial={{ opacity: 0, scale: 0.96, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 12 }}
+        transition={{ duration: 0.18 }}
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className="absolute left-0 right-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
-
-        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
           <div>
-            <p className="mb-2 font-hud text-[10px] font-medium tracking-widest text-cyan-400">
-              MISSION // {mission.id} // {mission.category.toUpperCase()}
+            <p className="font-mono text-xs text-sky-400">
+              {project.category} · {project.year}
             </p>
-            <h3 className="font-hud text-2xl font-bold text-white sm:text-3xl">{mission.name}</h3>
+            <h3 id="case-study-title" className="mt-1 text-2xl font-bold text-white">
+              {project.title}
+            </h3>
           </div>
           <button
+            type="button"
+            aria-label="Close project details"
             onClick={onClose}
-            className="self-end rounded-lg p-2 text-white/40 transition-colors hover:bg-white/10 hover:text-white sm:self-start"
+            className="rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </div>
 
-        <div className="mb-7 flex flex-wrap gap-3 sm:gap-4">
-          <div className="rounded-full glass-card-purple px-4 py-2">
-            <span className="font-hud text-[10px] font-medium tracking-widest" style={{ color: mission.statusColor }}>
-              {mission.status.toUpperCase()}
-            </span>
+        <div className="mt-5 space-y-5 text-sm leading-relaxed text-slate-300">
+          <div>
+            <h4 className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Problem
+            </h4>
+            <p>{project.problem}</p>
           </div>
-          <div className="rounded-full border-cyan-400/20 glass-card px-4 py-2">
-            <span className="font-hud text-[10px] font-medium tracking-widest text-white/60">YEAR: {mission.year}</span>
+
+          <div>
+            <h4 className="mb-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Solution
+            </h4>
+            <p>{project.description}</p>
           </div>
-          <div className="rounded-full border-cyan-400/20 glass-card px-4 py-2">
-            <span className="font-hud text-[10px] font-medium tracking-widest text-green-400">THREAT: {mission.threat}</span>
+
+          <div>
+            <h4 className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              Impact &amp; Engineering Highlights
+            </h4>
+            <ul className="space-y-1.5 pl-4">
+              {project.highlights.map((item) => (
+                <li key={item} className="list-disc text-slate-200">
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
-        <div className="mb-7">
-          <p className="mb-3 font-hud text-[10px] font-medium tracking-widest text-cyan-400">MISSION BRIEF</p>
-          <p className="border-l-2 border-purple-500/50 pl-5 font-ui text-base leading-relaxed text-white/80 sm:pl-6">
-            {mission.brief}
-          </p>
-        </div>
+          <div className="rounded-xl border border-sky-400/20 bg-sky-400/5 p-4">
+            <h4 className="mb-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-sky-400">
+              Key Technical Decision
+            </h4>
+            <p className="text-slate-200">{project.decision}</p>
+          </div>
 
-        <div className="mb-7 rounded-lg glass-card-purple p-4">
-          <p className="mb-2 font-hud text-[10px] font-medium tracking-widest text-purple-300">IMPACT</p>
-          <p className="font-ui text-base text-white/85">{mission.impact}</p>
-        </div>
-
-        <div className="mb-7">
-          <p className="mb-4 font-hud text-[10px] font-medium tracking-widest text-cyan-400">TECHNOLOGY DEPLOYED</p>
-          <div className="flex flex-wrap gap-3">
-            {mission.tech.map((item) => (
+          <div className="flex flex-wrap gap-2">
+            {project.tech.map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-cyan-400/30 bg-cyan-400/5 px-4 py-2 font-hud text-[10px] font-medium text-cyan-400"
+                className="rounded-md border border-slate-700/80 bg-slate-900 px-2.5 py-1 font-mono text-xs text-slate-200"
               >
                 {item}
               </span>
@@ -138,24 +147,24 @@ function MissionModal({ mission, onClose }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row">
+        <div className="mt-7 flex flex-wrap gap-3 border-t border-slate-800 pt-5">
           <a
-            href={mission.github}
+            href={project.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-primary flex w-full items-center justify-center gap-2 text-[10px] sm:w-auto"
+            className="btn-primary text-sm"
           >
-            <Github size={16} />
-            View Repository
+            <GithubIcon size={15} />
+            GitHub Repository
           </a>
-          {mission.demo && (
+          {project.demo && (
             <a
-              href={mission.demo}
+              href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-secondary flex w-full items-center justify-center gap-2 text-[10px] sm:w-auto"
+              className="btn-secondary text-sm"
             >
-              <ExternalLink size={16} />
+              <ExternalLink size={15} aria-hidden="true" />
               Live Demo
             </a>
           )}
@@ -167,97 +176,109 @@ function MissionModal({ mission, onClose }) {
 
 export default function ProjectsSection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
-  const [selectedMission, setSelectedMission] = useState(null);
+  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const [selected, setSelected] = useState(null);
 
   return (
-    <section id="projects" ref={ref} className="section-shell">
-      <div
-        className="absolute inset-0 z-0"
-        style={{ background: 'radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255,79,216,0.04) 0%, transparent 70%)' }}
-      />
-
-      <div className="section-inner flex w-full flex-col items-center">
+    <section id="projects" ref={ref} className="section-shell" aria-labelledby="projects-heading">
+      <div className="section-inner">
         <motion.div
-          className="mb-16 w-full text-center lg:mb-20"
-          initial={{ opacity: 0, y: 40 }}
+          className="mb-12"
+          initial={{ opacity: 0, y: 18 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: 0.45 }}
         >
-          <p className="section-label mb-4">MISSION.ARCHIVE.LOAD</p>
-          <h2 className="section-header gradient-text">Mission Archive</h2>
-          <p className="mt-3 font-ui text-base text-white/60">Classified mission files ready for review.</p>
-          <div className="section-sep mt-4" />
+          <p className="section-label mb-2">Projects</p>
+          <h2 id="projects-heading" className="section-header">
+            Selected Work
+          </h2>
+          <p className="mt-3 max-w-2xl text-base text-slate-400">
+            Focused projects solving real problems — click any card for engineering notes and
+            design decisions.
+          </p>
         </motion.div>
 
-        <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {MISSIONS.map((mission, index) => (
-            <motion.div
-              key={mission.id}
-              className="group mission-card cursor-pointer p-7"
-              initial={{ opacity: 0, y: 50 }}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {PROJECTS.map((project, index) => (
+            <motion.article
+              key={project.id}
+              className="surface-card group flex flex-col p-6"
+              initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: index * 0.15, duration: 0.6 }}
-              onClick={() => setSelectedMission(mission)}
+              transition={{ delay: index * 0.08, duration: 0.4 }}
             >
-              <div className="mb-5 flex items-start justify-between">
-                <div className="flex items-center gap-2">
-                  <Shield size={16} className="text-cyan-400/60" />
-                  <span className="font-hud text-[9px] font-medium tracking-[0.4em] text-cyan-400/70">
-                    MISSION {mission.id}
-                  </span>
-                </div>
-                <div className="h-2.5 w-2.5 rounded-full animate-pulse" style={{ background: mission.statusColor }} />
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-medium text-sky-400">
+                  {project.category}
+                </span>
+                <span className="font-mono text-[11px] text-slate-500">{project.year}</span>
               </div>
 
-              <div
-                className="mb-5 h-px opacity-40"
-                style={{ background: `linear-gradient(90deg, ${mission.statusColor}, transparent)` }}
-              />
-
-              <p className="mb-3 font-hud text-[9px] font-medium tracking-widest text-purple-400">
-                [{mission.category.toUpperCase()}]
-              </p>
-              <h3 className="mb-4 font-hud text-xl font-bold leading-tight text-white transition-colors group-hover:text-cyan-400">
-                {mission.name}
+              <h3 className="text-xl font-bold text-white transition-colors group-hover:text-sky-300">
+                {project.title}
               </h3>
-              <p className="mb-5 line-clamp-3 font-ui text-sm leading-relaxed text-white/65">
-                {mission.brief}
-              </p>
 
-              <div className="mb-5 flex flex-wrap gap-2">
-                {mission.tech.slice(0, 3).map((item) => (
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{project.problem}</p>
+
+              <ul className="mt-4 space-y-2 text-sm text-slate-400">
+                {project.highlights.map((bullet) => (
+                  <li key={bullet} className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-sky-400" aria-hidden="true" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 flex flex-wrap gap-1.5">
+                {project.tech.map((item) => (
                   <span
                     key={item}
-                    className="rounded-full border border-cyan-400/20 px-3 py-1 font-hud text-[8px] font-medium text-cyan-400/80"
+                    className="rounded-md border border-slate-700/70 bg-slate-900/80 px-2.5 py-1 font-mono text-[11px] text-slate-300"
                   >
                     {item}
                   </span>
                 ))}
-                {mission.tech.length > 3 && (
-                  <span className="px-3 py-1 font-hud text-[8px] font-medium text-white/40">
-                    +{mission.tech.length - 3}
-                  </span>
-                )}
               </div>
 
-              <div className="mt-auto flex items-center justify-between border-t border-white/5 pt-4">
-                <span className="font-hud text-[9px] font-medium tracking-widest" style={{ color: mission.statusColor }}>
-                  {mission.status.toUpperCase()}
-                </span>
-                <span className="flex items-center gap-1 font-hud text-[9px] text-white/40">
-                  EXPAND <Zap size={12} />
-                </span>
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-800/80 pt-5 text-sm">
+                <div className="flex items-center gap-4">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-slate-200 transition-colors hover:text-sky-400"
+                  >
+                    <GithubIcon size={15} />
+                    Code
+                  </a>
+                  {project.demo && (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-medium text-sky-400 transition-colors hover:text-sky-300"
+                    >
+                      Live
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelected(project)}
+                  className="font-mono text-xs text-slate-400 transition-colors hover:text-white"
+                >
+                  Case study →
+                </button>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>
 
       <AnimatePresence>
-        {selectedMission && (
-          <MissionModal mission={selectedMission} onClose={() => setSelectedMission(null)} />
-        )}
+        {selected && <CaseStudyModal project={selected} onClose={() => setSelected(null)} />}
       </AnimatePresence>
     </section>
   );

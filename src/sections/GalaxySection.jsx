@@ -185,9 +185,9 @@ export default function GalaxySection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
         >
-          <p className="section-label mb-4 tracking-widest text-xs opacity-60 font-mono">GALAXY.NAV.CHART</p>
-          <h2 className="section-header text-3xl font-bold text-white mb-2 tracking-wide">Galaxy Journey</h2>
-          <p className="font-ui text-white/50 text-sm">Explore milestones through the timeline map.</p>
+          <p className="section-label mb-4 tracking-widest text-xs opacity-60 font-mono">JOURNEY</p>
+          <h2 className="section-header text-3xl font-bold text-white mb-2 tracking-wide">My Journey</h2>
+          <p className="font-ui text-white/50 text-sm">Key milestones across my education and engineering growth.</p>
           <div className="section-sep mt-4 h-[1px] w-16 bg-gradient-to-r from-transparent via-cyan-500 to-transparent mx-auto" />
         </motion.div>
 
