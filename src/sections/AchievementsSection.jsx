@@ -1,183 +1,275 @@
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import {
+  ArrowUpRight,
+  Award,
+  Briefcase,
+  FileBadge,
+  Presentation,
+  Trophy,
+  X,
+} from 'lucide-react';
+import { ACHIEVEMENTS, CERTIFICATES } from '../data/portfolio';
 
-const ACHIEVEMENTS = [
-  { id: 1, icon: 'WEB', title: 'First Website', desc: 'Successfully launched first web project', color: '#00D4FF', unlocked: true, year: '2024' },
-  { id: 2, icon: 'PY', title: 'Python Developer', desc: 'Achieved proficiency in Python programming', color: '#5A189A', unlocked: true, year: '2024' },
-  { id: 3, icon: 'C++', title: 'C++ Explorer', desc: 'Mastered C++ and object-oriented programming', color: '#FF4FD8', unlocked: true, year: '2023' },
-  { id: 4, icon: 'SQL', title: 'SQL Operator', desc: 'Developed database management skills', color: '#00D4FF', unlocked: true, year: '2024' },
-  { id: 5, icon: 'AI', title: 'AI Enthusiast', desc: 'Began journey into Artificial Intelligence', color: '#5A189A', unlocked: true, year: '2024' },
-  { id: 6, icon: 'OS', title: 'Portfolio Architect', desc: 'Designed and built INISH OS portfolio', color: '#FF4FD8', unlocked: true, year: '2026' },
-  { id: 7, icon: 'BIZ', title: 'Business Builder', desc: 'Delivered real-world business software', color: '#00D4FF', unlocked: true, year: '2024' },
-  { id: 8, icon: 'LLM', title: 'LLM Pioneer', desc: 'Exploring the frontier of language models', color: '#5A189A', unlocked: false, year: 'TBD' },
-];
+const ICONS = {
+  trophy: Trophy,
+  presentation: Presentation,
+  award: Award,
+  briefcase: Briefcase,
+};
 
-const TECHS = [
-  { name: 'HTML', icon: 'HTML', color: '#e34c26', category: 'Current' },
-  { name: 'CSS', icon: 'CSS', color: '#1572B6', category: 'Current' },
-  { name: 'JavaScript', icon: 'JS', color: '#F7DF1E', category: 'Current' },
-  { name: 'Python', icon: 'PY', color: '#3776AB', category: 'Current' },
-  { name: 'C++', icon: 'C++', color: '#00599C', category: 'Current' },
-  { name: 'SQL', icon: 'SQL', color: '#336791', category: 'Current' },
-  { name: 'React', icon: 'RE', color: '#61DAFB', category: 'Learning' },
-  { name: 'Node.js', icon: 'ND', color: '#339933', category: 'Learning' },
-  { name: 'LLM Eng.', icon: 'LLM', color: '#FF4FD8', category: 'Learning' },
-];
-
-function Badge({ achievement, index, inView }) {
-  const [hovered, setHovered] = useState(false);
+function CertificateModal({ cert, onClose }) {
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onClose]);
 
   return (
-    <motion.div
-      className="relative cursor-default overflow-hidden rounded-xl achievement-badge p-3 text-center sm:p-5"
-      style={{ opacity: achievement.unlocked ? 1 : 0.5 }}
-      initial={{ opacity: 0, scale: 0.7, y: 30 }}
-      animate={inView ? { opacity: achievement.unlocked ? 1 : 0.5, scale: 1, y: 0 } : {}}
-      transition={{ delay: index * 0.1, type: 'spring', stiffness: 100 }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      whileHover={{ scale: 1.05 }}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="certificate-modal-title"
     >
-      {hovered && achievement.unlocked && (
-        <motion.div
-          className="absolute inset-0 pointer-events-none"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: [0, 0.3, 0] }}
-          transition={{ duration: 0.8 }}
-          style={{ background: `radial-gradient(circle, ${achievement.color}30, transparent)` }}
-        />
-      )}
-
-      {!achievement.unlocked && (
-        <div className="absolute inset-0 z-10 flex items-center justify-center rounded-xl bg-black/40 backdrop-blur-sm">
-          <span className="font-hud text-[10px] tracking-widest text-white/70 sm:text-sm">LOCKED</span>
-        </div>
-      )}
-
-      <div className="relative mb-3">
-        <motion.div
-          className="mx-auto flex h-12 w-12 items-center justify-center rounded-full font-hud text-[10px] font-bold text-white sm:h-14 sm:w-14 sm:text-xs"
-          style={{
-            background: `radial-gradient(circle, ${achievement.color}20, transparent)`,
-            border: `1px solid ${achievement.color}40`,
-            boxShadow: hovered && achievement.unlocked ? `0 0 25px ${achievement.color}50` : 'none',
-          }}
-          animate={hovered && achievement.unlocked ? { rotate: [0, -5, 5, 0] } : {}}
-          transition={{ duration: 0.4 }}
-        >
-          {achievement.icon}
-        </motion.div>
-
-        {achievement.unlocked && (
-          <div
-            className="absolute inset-0 m-auto rounded-full"
-            style={{
-              width: 48,
-              height: 48,
-              border: `1px solid ${achievement.color}30`,
-              animation: 'spin-slow 8s linear infinite',
-              transformOrigin: 'center',
-            }}
-          />
-        )}
-      </div>
-
-      <h3 className="mb-1 font-hud text-xs font-bold text-white sm:text-sm">{achievement.title}</h3>
-      <p className="mb-3 font-ui text-[10px] leading-tight text-white/50 sm:text-xs">{achievement.desc}</p>
-
-      <div className="flex items-center justify-center gap-2">
-        <div className="h-1.5 w-1.5 rounded-full" style={{ background: achievement.color, boxShadow: `0 0 5px ${achievement.color}` }} />
-        <span className="font-hud text-[7px] tracking-widest sm:text-[8px]" style={{ color: achievement.color }}>
-          {achievement.unlocked ? `UNLOCKED ${achievement.year}` : 'LOCKED'}
-        </span>
-      </div>
-    </motion.div>
-  );
-}
-
-function TechDisplay({ inView }) {
-  return (
-    <div className="mt-16 w-full sm:mt-20">
-      <motion.div
-        className="mb-8 text-center sm:mb-10 sm:mb-12"
-        initial={{ opacity: 0 }}
-        animate={inView ? { opacity: 1 } : {}}
+      <div
+        className="surface-card max-h-[90svh] w-full max-w-2xl overflow-y-auto p-6 sm:p-7"
+        onClick={(event) => event.stopPropagation()}
       >
-        <p className="section-label mb-3">TECH.MODULES.ACTIVE</p>
-        <h3 className="font-hud text-xl font-bold gradient-text sm:text-2xl">Technology Display</h3>
-      </motion.div>
-
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        {TECHS.map((tech, index) => (
-          <motion.div
-            key={tech.name}
-            className="flex w-full flex-col items-center gap-1.5 rounded-xl tech-module px-2 py-3 text-center sm:gap-2 sm:px-3 sm:py-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: index * 0.07 }}
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p
+              className="font-mono-code text-xs font-medium"
+              style={{ color: 'var(--accent-text)' }}
+            >
+              {cert.issuer} &middot; {cert.year}
+            </p>
+            <h3
+              id="certificate-modal-title"
+              className="mt-1 text-xl font-bold"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              {cert.title}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close certificate details"
+            className="rounded-lg p-1.5"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            <span className="font-hud text-[10px] font-bold sm:text-xs" style={{ color: tech.color }}>{tech.icon}</span>
-            <p className="font-hud text-[9px] font-bold text-white sm:text-xs">{tech.name}</p>
-            <div className="flex items-center gap-1">
-              <div className="h-1 w-1 rounded-full animate-pulse sm:h-1.5 sm:w-1.5" style={{ background: tech.color }} />
-              <span
-                className="font-hud text-[6px] tracking-widest sm:text-[7px]"
-                style={{ color: tech.color === '#F7DF1E' ? '#bab000' : tech.color, opacity: 0.8 }}
-              >
-                {tech.category === 'Learning' ? 'IN PROG' : 'ACTIVE'}
-              </span>
-            </div>
-          </motion.div>
-        ))}
+            <X size={20} />
+          </button>
+        </div>
+
+        {cert.image && (
+          <div
+            className="mt-5 flex justify-center overflow-hidden rounded-xl border bg-slate-950/40 p-2"
+            style={{ borderColor: 'var(--border-subtle)' }}
+          >
+            <img
+              src={cert.image}
+              alt={`${cert.title} issued by ${cert.issuer}`}
+              className={
+                cert.isBadge
+                  ? 'max-h-64 w-auto rounded-lg object-contain'
+                  : 'max-h-[65svh] w-full rounded-lg object-contain'
+              }
+            />
+          </div>
+        )}
+
+        <p
+          className="mt-4 text-sm leading-relaxed"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          {cert.description}
+        </p>
       </div>
     </div>
   );
 }
 
 export default function AchievementsSection() {
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-100px' });
+  const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <section id="achievements" ref={ref} className="section-shell">
-      <div
-        className="absolute inset-0 z-0"
-        style={{ background: 'radial-gradient(ellipse 50% 40% at 50% 50%, rgba(255,79,216,0.05) 0%, transparent 70%)' }}
-      />
-
-      <div className="section-inner flex w-full flex-col items-center">
-        <motion.div
-          className="mb-12 w-full text-center sm:mb-16"
-          initial={{ opacity: 0, y: 40 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-        >
-          <p className="section-label mb-4">ACHIEVEMENT.REGISTRY</p>
-          <h2 className="section-header gradient-text">Achievements</h2>
-          <p className="mt-2 font-ui text-sm text-white/50 sm:text-base">Unlocked milestones from the journey so far.</p>
-          <div className="section-sep mt-4" />
-        </motion.div>
-
-        {/* Badge grid: 2 cols mobile, 3 sm, 4 lg */}
-        <div className="mb-6 grid w-full grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
-          {ACHIEVEMENTS.map((achievement, index) => (
-            <Badge key={achievement.id} achievement={achievement} index={index} inView={inView} />
-          ))}
+    <section
+      id="achievements"
+      className="section-block border-b"
+      style={{ borderColor: 'var(--border-subtle)' }}
+    >
+      <div className="container-page">
+        <div className="mb-10 max-w-2xl">
+          <p
+            className="font-mono-code text-xs font-medium uppercase tracking-wider"
+            style={{ color: 'var(--accent-text)' }}
+          >
+            Achievements
+          </p>
+          <h2
+            className="mt-2 text-3xl font-bold tracking-tight"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            Milestones &amp; Certificates
+          </h2>
+          <p className="mt-2.5 text-base" style={{ color: 'var(--text-secondary)' }}>
+            Hackathons, project expos, certifications, and client web work.
+          </p>
         </div>
 
-        <motion.div
-          className="rounded-xl glass-card p-3 text-center sm:p-4"
-          initial={{ opacity: 0 }}
-          animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 1.2 }}
-        >
-          <p className="font-hud text-[8px] tracking-widest text-white/40 sm:text-[9px]">
-            7 OF 8 ACHIEVEMENTS UNLOCKED // MORE COMING AS THE JOURNEY CONTINUES
-          </p>
-        </motion.div>
+        {/* 4-Card Overview Grid */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {ACHIEVEMENTS.map((item) => {
+            const Icon = ICONS[item.icon] || Award;
+            const isExternal = item.link?.startsWith('http');
+            return (
+              <div
+                key={item.id}
+                className="surface-card surface-card-interactive flex flex-col p-6"
+              >
+                <div
+                  className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border"
+                  style={{
+                    backgroundColor: 'var(--accent-soft)',
+                    borderColor: 'var(--accent-border)',
+                    color: 'var(--accent-text)',
+                  }}
+                >
+                  <Icon size={18} />
+                </div>
 
-        <TechDisplay inView={inView} />
+                <h3
+                  className="text-base font-semibold"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  {item.title}
+                </h3>
+
+                <p
+                  className="mt-1.5 flex-1 text-sm leading-relaxed"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  {item.summary}
+                </p>
+
+                <div
+                  className="mt-4 flex items-center justify-between gap-2 border-t pt-3.5 text-xs"
+                  style={{ borderColor: 'var(--border-subtle)' }}
+                >
+                  <span
+                    className="font-mono-code font-medium"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {item.meta}
+                  </span>
+                  {item.link && item.linkLabel && (
+                    <a
+                      href={item.link}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
+                      className="inline-flex items-center gap-0.5 font-medium whitespace-nowrap"
+                      style={{ color: 'var(--accent-text)' }}
+                    >
+                      {item.linkLabel}
+                      {isExternal && <ArrowUpRight size={13} />}
+                    </a>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Certificate Album */}
+        <div id="certificate-album" className="mt-12 scroll-mt-20">
+          <div className="mb-5 flex items-center gap-2">
+            <FileBadge size={18} style={{ color: 'var(--accent-text)' }} />
+            <h3
+              className="text-lg font-semibold tracking-tight"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Certificate Album
+            </h3>
+            <span
+              className="font-mono-code ml-1 rounded-full border px-2 py-0.5 text-xs"
+              style={{
+                borderColor: 'var(--border-strong)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              {CERTIFICATES.length}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CERTIFICATES.map((cert) => (
+              <button
+                key={cert.id}
+                type="button"
+                onClick={() => setActiveCert(cert)}
+                className="surface-card surface-card-interactive group flex h-full w-full flex-col overflow-hidden text-left"
+              >
+                <div
+                  className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b p-3"
+                  style={{
+                    borderColor: 'var(--border-subtle)',
+                    backgroundColor: 'var(--bg-subtle)',
+                  }}
+                >
+                  <img
+                    src={cert.image}
+                    alt={`${cert.title} certificate`}
+                    loading="lazy"
+                    decoding="async"
+                    className={
+                      cert.isBadge
+                        ? 'h-full max-h-36 w-auto rounded-lg object-contain'
+                        : 'h-full w-full rounded-md object-cover transition-transform duration-200 group-hover:scale-[1.02]'
+                    }
+                  />
+                </div>
+
+                <div className="flex flex-1 flex-col p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="font-mono-code text-[11px] font-medium"
+                      style={{ color: 'var(--accent-text)' }}
+                    >
+                      {cert.category}
+                    </span>
+                    <span
+                      className="font-mono-code text-[11px]"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      {cert.year}
+                    </span>
+                  </div>
+                  <p
+                    className="mt-1.5 text-sm font-semibold leading-snug"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {cert.title}
+                  </p>
+                  <p
+                    className="mt-1 text-xs"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {cert.issuer}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      {activeCert && (
+        <CertificateModal cert={activeCert} onClose={() => setActiveCert(null)} />
+      )}
     </section>
   );
 }

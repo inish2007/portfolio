@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /recruiter
+
+Sitemap: https://portfolio-prof-blond.vercel.app/sitemap.xml

@@ -1,29 +1,79 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>K Inish Kumar | AI & ML Developer & Full-Stack Engineer</title>
-    
-    <!-- SEO & Social Media Metadata -->
-    <meta name="description" content="AI/ML developer & full-stack developer portfolio of K Inish Kumar. Custom-designed spaceship OS HUD built using React, Three.js, and Tailwind." />
-    <meta name="keywords" content="K Inish Kumar, Portfolio, AI Engineer, ML Developer, React Developer, Space Portfolio, INISH OS" />
-    <meta name="theme-color" content="#050510" />
-    
-    <!-- Open Graph / LinkedIn / Facebook -->
+    <title>K Inish Kumar — AI/ML &amp; Full-Stack Developer</title>
+
+    <meta
+      name="description"
+      content="Portfolio of K Inish Kumar, B.Tech CSE (AI & ML) student at SRM Ramapuram building practical software and intelligent web applications."
+    />
+    <meta name="theme-color" content="#090D16" id="meta-theme-color" />
+    <link rel="canonical" href="https://portfolio-prof-blond.vercel.app/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="K Inish Kumar | Command Vessel Portfolio" />
-    <meta property="og:description" content="Explore an interactive, holographic dashboard of AI, ML, and Web projects built with cutting-edge tech stacks." />
-    <meta property="og:image" content="/social-banner.png" />
-    
+    <meta property="og:url" content="https://portfolio-prof-blond.vercel.app/" />
+    <meta property="og:title" content="K Inish Kumar — AI/ML & Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE (AI & ML) student at SRM Ramapuram. Building practical software and intelligent web applications. Open to Internships."
+    />
+    <meta property="og:image" content="/og-image.png" />
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="K Inish Kumar | AI & ML Developer" />
-    <meta name="twitter:description" content="Explore an interactive, holographic dashboard of AI, ML, and Web projects." />
+    <meta name="twitter:title" content="K Inish Kumar — AI/ML & Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="B.Tech CSE (AI & ML) student at SRM Ramapuram. Open to Internships."
+    />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090D16' : '#F8FAFC');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <!-- Structured Data (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "K Inish Kumar",
+        "url": "https://portfolio-prof-blond.vercel.app/",
+        "jobTitle": "AI/ML & Full-Stack Developer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "SRM Institute of Science and Technology, Ramapuram"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Chennai",
+          "addressRegion": "Tamil Nadu",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/inish2007",
+          "https://www.linkedin.com/in/k-inish-kumar/"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
-

@@ -1,263 +1,178 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { AppProvider } from './contexts/AppContext';
-import { useApp } from './contexts/useApp';
-import NavHUD from './components/NavHUD';
-import NebulaAssistant from './components/NebulaAssistant';
-import StarField from './components/StarField';
-import SoftAurora from './components/SoftAurora';
-import Particles from './components/Particles';
-import AboutSection from './sections/AboutSection';
-import SkillsSection from './sections/SkillsSection';
+import { useEffect, useState } from 'react';
+import { Mail } from 'lucide-react';
+import Navbar from './components/Navbar';
+import RecruiterView from './components/RecruiterView';
+import IntroReelSection from './components/IntroReelSection';
+import HeroSection from './sections/HeroSection';
 import ProjectsSection from './sections/ProjectsSection';
+import SkillsSection from './sections/SkillsSection';
 import AchievementsSection from './sections/AchievementsSection';
+import AboutSection from './sections/AboutSection';
 import ContactSection from './sections/ContactSection';
-import { motion } from 'framer-motion';
+import { GithubIcon, LinkedinIcon } from './components/SocialIcons';
+import { PROFILE } from './data/portfolio';
 
-const loadHeroSection = () => import('./sections/HeroSection');
-const HeroSection = lazy(loadHeroSection);
-const GalaxySection = lazy(() => import('./sections/GalaxySection'));
-const BootSequence = lazy(() => import('./components/BootSequence'));
+const SECTION_IDS = ['hero', 'projects', 'skills', 'achievements', 'about', 'contact'];
 
-const SECTION_IDS = ['hero', 'about', 'skills', 'projects', 'galaxy', 'achievements', 'contact'];
-
-function WarpExitFlash({ lowPowerMode }) {
-  return (
-    <motion.div
-      className="warp-exit-flash"
-      aria-hidden="true"
-      initial={{ opacity: 1 }}
-      animate={{ opacity: 0 }}
-      transition={{ duration: lowPowerMode ? 0.4 : 0.75, ease: 'easeOut' }}
-    >
-      <motion.div
-        className="warp-exit-core"
-        initial={{ opacity: 0.95, scale: 0.12 }}
-        animate={{ opacity: 0, scale: lowPowerMode ? 1.8 : 4.5 }}
-        transition={{ duration: lowPowerMode ? 0.35 : 0.68, ease: [0.16, 1, 0.3, 1] }}
-      />
-      {!lowPowerMode && (
-        <motion.div
-          className="warp-exit-shockwave"
-          initial={{ opacity: 0.85, scale: 0.08 }}
-          animate={{ opacity: 0, scale: 1.35 }}
-          transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
-        />
-      )}
-    </motion.div>
-  );
+function getInitialRecruiterMode() {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get('view') === 'recruiter' || window.location.pathname === '/recruiter';
 }
 
-function CustomCursor() {
-  const isTouchDevice = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
-  const dotRef = useRef(null);
-  const outlineRef = useRef(null);
-
-  useEffect(() => {
-    if (isTouchDevice) return undefined;
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let outlineX = mouseX;
-    let outlineY = mouseY;
-    let animId;
-
-    const onMouseMove = (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      if (dotRef.current) {
-        dotRef.current.style.left = `${mouseX - 4}px`;
-        dotRef.current.style.top = `${mouseY - 4}px`;
-      }
-    };
-
-    const animate = () => {
-      outlineX += (mouseX - outlineX) * 0.12;
-      outlineY += (mouseY - outlineY) * 0.12;
-      if (outlineRef.current) {
-        outlineRef.current.style.left = `${outlineX - 15}px`;
-        outlineRef.current.style.top = `${outlineY - 15}px`;
-      }
-      animId = requestAnimationFrame(animate);
-    };
-
-    window.addEventListener('mousemove', onMouseMove);
-    animate();
-    return () => {
-      window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animId);
-    };
-  }, [isTouchDevice]);
-
-  if (isTouchDevice) return null;
-
-  return (
-    <>
-      <div ref={dotRef} className="cursor-dot" />
-      <div ref={outlineRef} className="cursor-outline" />
-    </>
-  );
+function getInitialTheme() {
+  if (typeof document === 'undefined') return 'dark';
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
-function ScrollTracker() {
-  const { setActiveSection } = useApp();
+export default function App() {
+  const [theme, setTheme] = useState(getInitialTheme);
+  const [recruiterView, setRecruiterView] = useState(getInitialRecruiterMode);
+  const [activeSection, setActiveSection] = useState('hero');
 
+  // Sync theme attribute, localStorage, and mobile browser theme-color
   useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+    const meta = document.getElementById('meta-theme-color');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#090D16' : '#F8FAFC');
+    }
+  }, [theme]);
+
+  // Sync Recruiter View URL & noindex meta tag to avoid duplicate-content indexing
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (recruiterView) {
+      if (url.pathname !== '/recruiter') {
+        url.searchParams.set('view', 'recruiter');
+        window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } else {
+      if (url.pathname === '/recruiter') {
+        url.pathname = '/';
+      }
+      url.searchParams.delete('view');
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (recruiterView) {
+      if (!robotsMeta) {
+        robotsMeta = document.createElement('meta');
+        robotsMeta.setAttribute('name', 'robots');
+        document.head.appendChild(robotsMeta);
+      }
+      robotsMeta.setAttribute('content', 'noindex, follow');
+    } else if (robotsMeta) {
+      robotsMeta.remove();
+    }
+  }, [recruiterView]);
+
+  // Active section scroll spy
+  useEffect(() => {
+    if (recruiterView) return undefined;
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setActiveSection(entry.target.id);
           }
         });
       },
-      {
-        rootMargin: '-85px 0px -75% 0px',
-        threshold: 0.15,
-      }
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0 }
     );
-    SECTION_IDS.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+
+    SECTION_IDS.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) observer.observe(element);
     });
+
     return () => observer.disconnect();
-  }, [setActiveSection]);
+  }, [recruiterView]);
 
-  return null;
-}
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
-function MainContent() {
-  const { booted, lowPowerMode } = useApp();
-  const [isDesktop, setIsDesktop] = useState(
-    typeof window !== 'undefined' ? window.innerWidth >= 1280 : false
-  );
-
-  useEffect(() => {
-    if (booted) return undefined;
-    const preloadTimer = window.setTimeout(() => {
-      loadHeroSection();
-    }, 1200);
-    return () => window.clearTimeout(preloadTimer);
-  }, [booted]);
-
-  useEffect(() => {
-    if (!booted) return;
-    const desktopQuery = window.matchMedia('(min-width: 1280px)');
-    const handleBreakpoint = (event) => setIsDesktop(event.matches);
-    desktopQuery.addEventListener('change', handleBreakpoint);
-    return () => desktopQuery.removeEventListener('change', handleBreakpoint);
-  }, [booted]);
+  const handleToggleRecruiterView = () => {
+    setRecruiterView((prev) => !prev);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   return (
-    <>
-      {!booted && (
-        <Suspense fallback={null}>
-          <BootSequence />
-        </Suspense>
-      )}
+    <div
+      className="min-h-[100svh]"
+      style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+    >
+      <Navbar
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+        recruiterView={recruiterView}
+        onToggleRecruiterView={handleToggleRecruiterView}
+      />
 
-      {booted && <WarpExitFlash lowPowerMode={lowPowerMode} />}
-
-      <>
-        {booted && (
-          <div className="main-page-shell relative">
-            {/* ── Background layers (bottom → top) ── */}
-
-            {/* Layer 0: OGL Particles — deepest layer, slow drifting nebula dust */}
-            {!lowPowerMode && (
-              <div
-                style={{
-                  position: 'fixed',
-                  inset: 0,
-                  zIndex: 0,
-                  pointerEvents: 'none',
-                }}
-              >
-                <Particles
-                  particleCount={isDesktop ? 120 : 60}
-                  particleSpread={12}
-                  speed={0.04}
-                  particleColors={['#00D4FF', '#5A189A', '#FF4FD8', '#a78bfa']}
-                  moveParticlesOnHover={false}
-                  alphaParticles={true}
-                  particleBaseSize={isDesktop ? 60 : 40}
-                  sizeRandomness={1.2}
-                  cameraDistance={22}
-                  disableRotation={false}
-                  pixelRatio={Math.min(
-                    typeof window !== 'undefined' ? window.devicePixelRatio : 1,
-                    1.5
-                  )}
-                />
-              </div>
-            )}
-
-            {/* Layer 1: StarField canvas */}
-            <StarField />
-
-            {/* Layer 2: Aurora — desktop only, screen blend */}
-            {isDesktop && !lowPowerMode && (
-              <div
-                style={{
-                  position: 'fixed',
-                  inset: 0,
-                  zIndex: 1,
-                  mixBlendMode: 'screen',
-                  opacity: 0.55,
-                  pointerEvents: 'none',
-                }}
-              >
-                <SoftAurora />
-              </div>
-            )}
-
-            {/* Layer 3: Scanline */}
-            <div className="scanline" style={{ zIndex: 2 }} />
-            <div className="site-color-grade" aria-hidden="true" />
-
-            {/* UI */}
-            <CustomCursor />
-            <NavHUD />
-            <NebulaAssistant />
-            <ScrollTracker />
-
-            {/* Main content */}
-            <main className="relative z-10">
-              <motion.div
-                className="hero-landing-stage"
-                initial={{ opacity: 0, y: lowPowerMode ? -6 : -18, scale: lowPowerMode ? 1.008 : 1.025 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: lowPowerMode ? 0.55 : 0.95, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <Suspense fallback={null}>
-                  <HeroSection />
-                </Suspense>
-              </motion.div>
-              <div className="section-sep mx-auto max-w-4xl" />
-              <AboutSection />
-              <div className="section-sep mx-auto max-w-4xl" />
-              <SkillsSection />
-              <div className="section-sep mx-auto max-w-4xl" />
-              <ProjectsSection />
-              <div className="section-sep mx-auto max-w-4xl" />
-              <Suspense fallback={null}>
-                <GalaxySection />
-              </Suspense>
-              <div className="section-sep mx-auto max-w-4xl" />
-              <AchievementsSection />
-              <div className="section-sep mx-auto max-w-4xl" />
-              <ContactSection />
-            </main>
-          </div>
+      <main>
+        {recruiterView ? (
+          <RecruiterView />
+        ) : (
+          <>
+            <HeroSection />
+            <IntroReelSection />
+            <ProjectsSection />
+            <SkillsSection />
+            <AchievementsSection />
+            <AboutSection />
+            <ContactSection />
+          </>
         )}
-      </>
-    </>
-  );
-}
+      </main>
 
-export default function App() {
-  return (
-    <AppProvider>
-      <MainContent />
-    </AppProvider>
+      <footer
+        className="no-print border-t py-8"
+        style={{
+          backgroundColor: 'var(--bg-subtle)',
+          borderColor: 'var(--border-subtle)',
+        }}
+      >
+        <div className="container-page flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+            &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React &amp; Tailwind CSS.
+          </p>
+          <div className="flex items-center gap-5" style={{ color: 'var(--text-secondary)' }}>
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="transition-colors hover:opacity-100"
+            >
+              <GithubIcon size={18} />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="transition-colors hover:opacity-100"
+            >
+              <LinkedinIcon size={18} />
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Send email"
+              className="transition-colors hover:opacity-100"
+            >
+              <Mail size={18} />
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }
