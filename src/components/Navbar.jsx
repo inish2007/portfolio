@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
@@ -18,6 +18,23 @@ export default function Navbar({
   onToggleRecruiterView,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    if (recruiterView) return undefined;
+
+    const onScroll = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      if (total <= 0) {
+        setProgress(0);
+        return;
+      }
+      setProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [recruiterView]);
 
   return (
     <header
@@ -95,7 +112,7 @@ export default function Navbar({
 
           <button
             type="button"
-            onClick={onToggleTheme}
+            onClick={(event) => onToggleTheme(event)}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={theme === 'light'}
             className="toggle-squash inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors"
@@ -135,6 +152,15 @@ export default function Navbar({
           )}
         </div>
       </div>
+
+      {/* Sleek 2px scroll reading progress bar (hidden in recruiter mode) */}
+      {!recruiterView && (
+        <div
+          className="scroll-progress-bar"
+          style={{ transform: `scaleX(${progress})` }}
+          aria-hidden="true"
+        />
+      )}
 
       {/* Origin-aware mobile dropdown */}
       {!recruiterView && menuOpen && (

@@ -19,10 +19,14 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="bg-grid-subtle border-b"
+      className="relative overflow-hidden border-b"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      <div className="container-page flex min-h-[calc(100svh-4rem)] items-center py-10 md:py-12">
+      {/* Eased masked grid + soft blue spotlight */}
+      <div className="bg-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
+
+      <div className="container-page relative flex min-h-[calc(100svh-4rem)] items-center py-10 md:py-12">
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
@@ -43,8 +47,8 @@ export default function HeroSection() {
             </p>
 
             <h1
-              className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-[3.25rem]"
-              style={{ color: 'var(--text-primary)', lineHeight: 1.08 }}
+              className="text-4xl font-bold sm:text-5xl lg:text-[3.35rem]"
+              style={{ color: 'var(--text-primary)', lineHeight: 1.06 }}
             >
               {PROFILE.name}
             </h1>
@@ -75,7 +79,7 @@ export default function HeroSection() {
               </a>
             </div>
 
-            {/* Social Strip (GitHub, LinkedIn, Email with one-click copy) */}
+            {/* Social Strip */}
             <div
               className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm font-medium"
               style={{ color: 'var(--text-secondary)' }}
@@ -112,9 +116,21 @@ export default function HeroSection() {
                 {!copied && <Copy size={13} className="opacity-60" aria-hidden="true" />}
               </button>
             </div>
+
+            {/* Compact high-signal proof strip */}
+            <p
+              className="font-mono-code mt-5 border-t pt-4 text-xs"
+              style={{
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-secondary)',
+              }}
+            >
+              Published Patent App. (IN202641142647 A1) &middot; Top 3/40 AiMORA 2026 &middot;
+              Secretary, INNOV8 Club
+            </p>
           </div>
 
-          {/* Right Column (40%) — CSS-framed existing portrait (no AI regeneration) */}
+          {/* Right Column (40%) — CSS-framed existing portrait */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div
               className="surface-card relative w-full max-w-[340px] overflow-hidden p-3 sm:max-w-[360px]"
@@ -130,7 +146,6 @@ export default function HeroSection() {
                   decoding="async"
                   className="h-full w-full object-cover object-[50%_20%]"
                 />
-                {/* Subtle CSS vignette so portrait sits naturally in dark mode */}
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
@@ -144,7 +159,7 @@ export default function HeroSection() {
               <div
                 className="absolute bottom-5 left-5 right-5 rounded-xl border px-3.5 py-2 text-center text-xs font-medium backdrop-blur-md"
                 style={{
-                  backgroundColor: 'rgba(17, 24, 39, 0.84)',
+                  backgroundColor: 'rgba(17, 24, 39, 0.86)',
                   borderColor: 'rgba(148, 163, 184, 0.28)',
                   color: '#F8FAFC',
                 }}

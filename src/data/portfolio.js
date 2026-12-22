@@ -50,8 +50,8 @@ export const PROJECTS = [
     title: 'RescueMesh-AI',
     category: 'Top 3 of 40 · AiMORA 2026',
     problem:
-      'Offline-first collaborative disaster-response Android app for phone-to-phone communication without cellular networks.',
-    role: 'Full-Stack Developer — peer discovery, multi-hop routing with Dijkstra\'s algorithm (Google Nearby Connections), and Room SOS persistence.',
+      'Offline-first disaster-response Android app. Stores messages when a peer disconnects and sends them when it\'s back.',
+    role: 'Full-Stack Developer — peer discovery, Google Nearby Connections messaging, and local Room SOS persistence.',
     tech: ['Kotlin', 'Compose', 'Room', 'Nearby'],
     githubUrl: 'https://github.com/inish2007/RescueMesh-AI',
     liveUrl: null,
@@ -153,9 +153,10 @@ export const ACHIEVEMENTS = [
     id: 'patent',
     icon: 'award',
     title: 'Patent & Research',
+    featured: true,
     summary:
-      'Co-inventor on published Indian patent IN202641142647 A1 (Locatra Extension: XR Digital Twin); research paper under review.',
-    meta: 'Dec 2026 · Published',
+      'Co-inventor on published Indian patent application IN202641142647 A1 (Locatra Extension: XR Digital Twin); research paper under review.',
+    meta: 'Patent App. · Dec 2026',
     link: null,
     linkLabel: null,
   },
@@ -163,6 +164,7 @@ export const ACHIEVEMENTS = [
     id: 'hackathons',
     icon: 'trophy',
     title: 'Hackathons & Expos',
+    featured: true,
     summary:
       'Top 3 of 40 at AiMORA 2026 (RescueMesh AI). Also competed in SIH 2025, INNOHACK 2.0, SIGNAL SHIFT 2K26 & HACKXPRESS 1.0.',
     meta: 'Top 3 · AiMORA',

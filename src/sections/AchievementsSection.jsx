@@ -3,6 +3,8 @@ import {
   ArrowUpRight,
   Award,
   Briefcase,
+  ChevronLeft,
+  ChevronRight,
   FileBadge,
   Presentation,
   Trophy,
@@ -17,14 +19,31 @@ const ICONS = {
   briefcase: Briefcase,
 };
 
-function CertificateModal({ cert, onClose }) {
+const CERT_FILTERS = ['All', 'Hackathon', 'Project Expo', 'Certification'];
+
+function handleSpotlightMove(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+}
+
+function CertificateModal({ certs, index, onClose, onChangeIndex }) {
+  const cert = certs[index];
+  const canNavigate = certs.length > 1;
+
   useEffect(() => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
+      if (canNavigate && event.key === 'ArrowLeft') {
+        onChangeIndex((index - 1 + certs.length) % certs.length);
+      }
+      if (canNavigate && event.key === 'ArrowRight') {
+        onChangeIndex((index + 1) % certs.length);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
+  }, [canNavigate, index, certs.length, onClose, onChangeIndex]);
 
   return (
     <div
@@ -67,7 +86,7 @@ function CertificateModal({ cert, onClose }) {
 
         {cert.image && (
           <div
-            className="mt-5 flex justify-center overflow-hidden rounded-xl border bg-slate-950/40 p-2"
+            className="relative mt-5 flex justify-center overflow-hidden rounded-xl border bg-slate-950/40 p-2"
             style={{ borderColor: 'var(--border-subtle)' }}
           >
             <img
@@ -76,9 +95,30 @@ function CertificateModal({ cert, onClose }) {
               className={
                 cert.isBadge
                   ? 'max-h-64 w-auto rounded-lg object-contain'
-                  : 'max-h-[65svh] w-full rounded-lg object-contain'
+                  : 'max-h-[60svh] w-full rounded-lg object-contain'
               }
             />
+
+            {canNavigate && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onChangeIndex((index - 1 + certs.length) % certs.length)}
+                  aria-label="Previous certificate"
+                  className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600"
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onChangeIndex((index + 1) % certs.length)}
+                  aria-label="Next certificate"
+                  className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600"
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </>
+            )}
           </div>
         )}
 
@@ -89,8 +129,8 @@ function CertificateModal({ cert, onClose }) {
           {cert.description}
         </p>
 
-        {cert.verifyUrl && (
-          <div className="mt-5 flex flex-wrap gap-3">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+          {cert.verifyUrl ? (
             <a
               href={cert.verifyUrl}
               target="_blank"
@@ -100,15 +140,32 @@ function CertificateModal({ cert, onClose }) {
               Verify on Credly
               <ArrowUpRight size={15} />
             </a>
-          </div>
-        )}
+          ) : (
+            <span />
+          )}
+
+          {canNavigate && (
+            <span
+              className="font-mono-code text-xs"
+              style={{ color: 'var(--text-secondary)' }}
+            >
+              {index + 1} / {certs.length}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
 }
 
 export default function AchievementsSection() {
-  const [activeCert, setActiveCert] = useState(null);
+  const [filter, setFilter] = useState('All');
+  const [activeIndex, setActiveIndex] = useState(null);
+
+  const visibleCerts =
+    filter === 'All'
+      ? CERTIFICATES
+      : CERTIFICATES.filter((cert) => cert.category === filter);
 
   return (
     <section
@@ -125,17 +182,17 @@ export default function AchievementsSection() {
             Achievements
           </p>
           <h2
-            className="mt-2 text-3xl font-bold tracking-tight"
+            className="mt-2 text-3xl font-bold"
             style={{ color: 'var(--text-primary)' }}
           >
             Milestones &amp; Certificates
           </h2>
           <p className="mt-2.5 text-base" style={{ color: 'var(--text-secondary)' }}>
-            Hackathons, project expos, certifications, and client web work.
+            Published patent application, hackathon finishes, leadership, and client web work.
           </p>
         </div>
 
-        {/* 4-Card Overview Grid */}
+        {/* 4-Card Overview Grid (featured emphasis on Patent & AiMORA) */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {ACHIEVEMENTS.map((item) => {
             const Icon = ICONS[item.icon] || Award;
@@ -143,7 +200,11 @@ export default function AchievementsSection() {
             return (
               <div
                 key={item.id}
-                className="surface-card surface-card-interactive flex flex-col p-6"
+                onMouseMove={handleSpotlightMove}
+                className={`surface-card surface-card-interactive spotlight-card flex flex-col p-6 ${
+                  item.featured ? '!border-t-2' : ''
+                }`}
+                style={item.featured ? { borderTopColor: '#3b82f6' } : undefined}
               >
                 <div
                   className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border"
@@ -212,34 +273,62 @@ export default function AchievementsSection() {
           })}
         </div>
 
-        {/* Certificate Album */}
+        {/* Certificate Album with Filter Pills */}
         <div id="certificate-album" className="mt-12 scroll-mt-20">
-          <div className="mb-5 flex items-center gap-2">
-            <FileBadge size={18} style={{ color: 'var(--accent-text)' }} />
-            <h3
-              className="text-lg font-semibold tracking-tight"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              Certificate Album
-            </h3>
-            <span
-              className="font-mono-code ml-1 rounded-full border px-2 py-0.5 text-xs"
-              style={{
-                borderColor: 'var(--border-strong)',
-                color: 'var(--text-secondary)',
-              }}
-            >
-              {CERTIFICATES.length}
-            </span>
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <FileBadge size={18} style={{ color: 'var(--accent-text)' }} />
+              <h3
+                className="text-lg font-semibold tracking-tight"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Certificate Album
+              </h3>
+              <span
+                className="font-mono-code ml-1 rounded-full border px-2 py-0.5 text-xs"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                {visibleCerts.length}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter certificates">
+              {CERT_FILTERS.map((cat) => {
+                const active = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setFilter(cat);
+                      setActiveIndex(null);
+                    }}
+                    aria-pressed={active}
+                    className="toggle-squash rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors"
+                    style={{
+                      backgroundColor: active ? 'var(--btn-primary-bg)' : 'var(--bg-surface)',
+                      borderColor: active ? 'var(--btn-primary-bg)' : 'var(--border-strong)',
+                      color: active ? '#ffffff' : 'var(--text-secondary)',
+                    }}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {CERTIFICATES.map((cert) => (
+            {visibleCerts.map((cert, idx) => (
               <button
                 key={cert.id}
                 type="button"
-                onClick={() => setActiveCert(cert)}
-                className="surface-card surface-card-interactive group flex h-full w-full flex-col overflow-hidden text-left"
+                onMouseMove={handleSpotlightMove}
+                onClick={() => setActiveIndex(idx)}
+                className="surface-card surface-card-interactive spotlight-card group flex h-full w-full flex-col overflow-hidden text-left"
               >
                 <div
                   className="flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b p-3"
@@ -253,11 +342,7 @@ export default function AchievementsSection() {
                     alt={`${cert.title} certificate`}
                     loading="lazy"
                     decoding="async"
-                    className={
-                      cert.isBadge
-                        ? 'h-full max-h-36 w-auto rounded-lg object-contain'
-                        : 'h-full w-full rounded-md object-cover transition-transform duration-200 group-hover:scale-[1.02]'
-                    }
+                    className="h-full w-full rounded-md object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                   />
                 </div>
 
@@ -295,8 +380,13 @@ export default function AchievementsSection() {
         </div>
       </div>
 
-      {activeCert && (
-        <CertificateModal cert={activeCert} onClose={() => setActiveCert(null)} />
+      {activeIndex !== null && visibleCerts[activeIndex] && (
+        <CertificateModal
+          certs={visibleCerts}
+          index={activeIndex}
+          onClose={() => setActiveIndex(null)}
+          onChangeIndex={setActiveIndex}
+        />
       )}
     </section>
   );

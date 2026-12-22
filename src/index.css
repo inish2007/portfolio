@@ -16,7 +16,6 @@
   /* #2563EB ensures >= 5.2:1 contrast with white text on solid buttons */
   --btn-primary-bg: #2563eb;
   --btn-primary-hover: #1d4ed8;
-  /* #3B82F6 reserved for icons, borders, and large/accent text on dark bg */
   --accent-text: #60a5fa;
   --accent-border: rgba(59, 130, 246, 0.45);
   --accent-soft: rgba(37, 99, 235, 0.14);
@@ -24,10 +23,13 @@
   --status-green-bg: rgba(16, 185, 129, 0.12);
   --status-green-border: rgba(16, 185, 129, 0.35);
   --grid-line: rgba(148, 163, 184, 0.045);
+  --card-highlight: rgba(255, 255, 255, 0.07);
+  --spotlight-color: rgba(59, 130, 246, 0.12);
   --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.65);
   --shadow-accent: 0 8px 24px -8px rgba(37, 99, 235, 0.4);
-  --nav-bg: rgba(9, 13, 22, 0.85);
+  --nav-bg: rgba(9, 13, 22, 0.86);
   --portrait-bg: radial-gradient(ellipse 85% 75% at 50% 30%, #1e293b 0%, #0f172a 70%, #090d16 100%);
+  --hero-spot: radial-gradient(ellipse 65% 58% at 72% 36%, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0.04) 42%, transparent 72%);
   color-scheme: dark;
 }
 
@@ -43,18 +45,20 @@
   --text-muted: #475569;
   --btn-primary-bg: #2563eb;
   --btn-primary-hover: #1d4ed8;
-  /* WCAG AA on light background */
   --accent-text: #1d4ed8;
-  --accent-border: rgba(37, 99, 235, 0.4);
+  --accent-border: rgba(37, 99, 235, 0.42);
   --accent-soft: #eff6ff;
   --status-green: #047857;
   --status-green-bg: #ecfdf5;
   --status-green-border: #a7f3d0;
-  --grid-line: rgba(15, 23, 42, 0.04);
-  --shadow-card: 0 8px 24px -12px rgba(15, 23, 42, 0.14);
+  --grid-line: rgba(15, 23, 42, 0.042);
+  --card-highlight: rgba(255, 255, 255, 0.9);
+  --spotlight-color: rgba(37, 99, 235, 0.08);
+  --shadow-card: 0 8px 24px -12px rgba(15, 23, 42, 0.12);
   --shadow-accent: 0 8px 20px -8px rgba(37, 99, 235, 0.28);
   --nav-bg: rgba(248, 250, 252, 0.9);
   --portrait-bg: radial-gradient(ellipse 85% 75% at 50% 25%, #e2e8f0 0%, #f1f5f9 75%, #ffffff 100%);
+  --hero-spot: radial-gradient(ellipse 65% 58% at 72% 36%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0.025) 45%, transparent 72%);
   color-scheme: light;
 }
 
@@ -77,17 +81,40 @@
     overflow-x: clip;
   }
 
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
   ::selection {
     background-color: rgba(37, 99, 235, 0.28);
     color: var(--text-primary);
   }
 
-  /* Keep visible keyboard focus rings everywhere */
   :focus-visible {
     outline: 2px solid #3b82f6;
     outline-offset: 2px;
     border-radius: 6px;
   }
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-border);
 }
 
 /* ===== TYPOGRAPHY & UTILITIES ===== */
@@ -96,11 +123,17 @@
   font-variant-numeric: slashed-zero;
 }
 
-.bg-grid-subtle {
+.bg-hero-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 92% 85% at 50% 42%, black 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 85% at 50% 42%, black 45%, transparent 100%);
+}
+
+.bg-hero-spotlight {
+  background: var(--hero-spot);
 }
 
 .container-page {
@@ -127,18 +160,79 @@
   }
 }
 
-/* ===== SURFACE CARDS ===== */
+/* ===== SURFACE CARDS (machined top highlight + opacity-based hover glow) ===== */
 .surface-card {
+  position: relative;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: 16px;
-  box-shadow: var(--shadow-card);
+  box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow-card);
   transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
 }
 
-.surface-card-interactive:hover {
-  border-color: var(--accent-border);
-  transform: translateY(-2px);
+.surface-card-interactive {
+  isolation: isolate;
+}
+
+.surface-card-interactive::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent-border);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.surface-card-interactive:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .surface-card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Pointer spotlight (mouse / fine-pointer devices only) */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spotlight-color),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+    z-index: 0;
+  }
+
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+
+  .spotlight-card > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* ===== SCROLL PROGRESS BAR ===== */
+.scroll-progress-bar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  transform-origin: left center;
+  pointer-events: none;
 }
 
 /* ===== BUTTONS (single-line, high contrast) ===== */
@@ -194,7 +288,7 @@
   border-color: var(--accent-border);
 }
 
-/* Subtle tactile squash on toggles & buttons */
+/* Subtle tactile squash, origin-aware menu & visible-by-default reveal */
 @media (prefers-reduced-motion: no-preference) {
   .toggle-squash:active,
   .btn-primary:active,
@@ -217,6 +311,21 @@
       transform: scale(1) translateY(0);
     }
   }
+}
+
+/* ===== VIEW TRANSITIONS (Theme ripple + lightbox morph) ===== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-transition::view-transition-new(root) {
+  z-index: 9999;
+}
+
+.theme-transition::view-transition-old(root) {
+  z-index: 1;
 }
 
 /* ===== FORM INPUTS ===== */
@@ -246,7 +355,7 @@
   opacity: 0.65;
 }
 
-/* Off-screen honeypot (harder for bots to skip than display:none) */
+/* Off-screen honeypot */
 .hp-field {
   position: absolute;
   left: -9999px;

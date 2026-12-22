@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Mail } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import Navbar from './components/Navbar';
 import RecruiterView from './components/RecruiterView';
 import IntroReelSection from './components/IntroReelSection';
@@ -30,7 +30,6 @@ export default function App() {
   const [recruiterView, setRecruiterView] = useState(getInitialRecruiterMode);
   const [activeSection, setActiveSection] = useState('hero');
 
-  // Sync theme attribute, localStorage, and mobile browser theme-color
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
@@ -44,7 +43,6 @@ export default function App() {
     }
   }, [theme]);
 
-  // Sync Recruiter View URL & noindex meta tag to avoid duplicate-content indexing
   useEffect(() => {
     const url = new URL(window.location.href);
     if (recruiterView) {
@@ -73,7 +71,6 @@ export default function App() {
     }
   }, [recruiterView]);
 
-  // Active section scroll spy
   useEffect(() => {
     if (recruiterView) return undefined;
     const observer = new IntersectionObserver(
@@ -95,8 +92,53 @@ export default function App() {
     return () => observer.disconnect();
   }, [recruiterView]);
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  // Circular theme ripple via View Transitions + clip-path (progressive enhancement)
+  const handleToggleTheme = (event) => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const canTransition =
+      typeof document.startViewTransition === 'function' && !prefersReduced && !recruiterView;
+
+    if (!canTransition) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const rect = event?.currentTarget?.getBoundingClientRect?.();
+    const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 40;
+    const y = rect ? rect.top + rect.height / 2 : 32;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    document.documentElement.classList.add('theme-transition');
+    const transition = document.startViewTransition(() => {
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      setTheme(nextTheme);
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 450,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          }
+        );
+      })
+      .catch(() => {});
+
+    transition.finished.finally(() => {
+      document.documentElement.classList.remove('theme-transition');
+    });
   };
 
   const handleToggleRecruiterView = () => {
@@ -170,6 +212,17 @@ export default function App() {
             >
               <Mail size={18} />
             </a>
+            {!recruiterView && (
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                aria-label="Back to top"
+                className="btn-secondary !py-1.5 !px-3 !text-xs"
+              >
+                <ArrowUp size={13} />
+                Top
+              </button>
+            )}
           </div>
         </div>
       </footer>

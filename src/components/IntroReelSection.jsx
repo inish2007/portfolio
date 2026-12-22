@@ -5,7 +5,6 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const fadeRafRef = useRef(null);
-  const userMutedRef = useRef(false);
 
   const [prefersReduced, setPrefersReduced] = useState(
     () =>
@@ -54,7 +53,7 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  // Sync play/pause with reduced-motion preference & source changes
+  // Always start muted (no surprise audio)
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
@@ -67,34 +66,16 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
     }
   }, [src, prefersReduced]);
 
-  // Scroll-linked unmute fade-in when reaching the video, fade-mute when scrolling past
+  // If the user manually unmutes, smoothly fade out and re-mute when scrolling past
   useEffect(() => {
     const container = containerRef.current;
-    const el = videoRef.current;
-    if (!container || !el) return undefined;
+    if (!container) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!videoRef.current) return;
         const v = videoRef.current;
-
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
-          if (!userMutedRef.current && !prefersReduced) {
-            v.muted = false;
-            v.play()
-              .then(() => {
-                setMuted(false);
-                fadeVolume(0.9, 600);
-              })
-              .catch(() => {
-                // Browser blocked unmuted autoplay before user interaction; keep muted safely
-                v.muted = true;
-                v.volume = 0;
-                setMuted(true);
-              });
-          }
-        } else if (!v.muted) {
-          // Smoothly fade down to 0 and re-mute when scrolling away
+        if (!v) return;
+        if ((!entry.isIntersecting || entry.intersectionRatio < 0.35) && !v.muted) {
           fadeVolume(0, 450, () => {
             if (videoRef.current) {
               videoRef.current.muted = true;
@@ -103,7 +84,7 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
           });
         }
       },
-      { threshold: [0, 0.25, 0.5, 0.75, 1] }
+      { threshold: [0, 0.35, 0.5] }
     );
 
     observer.observe(container);
@@ -111,7 +92,7 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
       observer.disconnect();
       cancelFade();
     };
-  }, [src, prefersReduced, fadeVolume, cancelFade]);
+  }, [src, fadeVolume, cancelFade]);
 
   const togglePlay = () => {
     const el = videoRef.current;
@@ -128,14 +109,12 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
     if (!el) return;
     cancelFade();
     if (el.muted || el.volume === 0) {
-      userMutedRef.current = false;
       el.muted = false;
       el.volume = 0;
       setMuted(false);
       if (el.paused) el.play().catch(() => {});
       fadeVolume(0.9, 300);
     } else {
-      userMutedRef.current = true;
       fadeVolume(0, 250, () => {
         if (videoRef.current) {
           videoRef.current.muted = true;
@@ -213,14 +192,16 @@ export default function IntroReelSection() {
               Intro Reel · 10s
             </p>
             <h2
-              className="mt-1.5 text-2xl font-bold tracking-tight"
+              className="mt-1.5 text-2xl font-bold"
               style={{ color: 'var(--text-primary)' }}
             >
               Quick Visual Snapshot
             </h2>
+            <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Muted by default &middot; tap sound to listen, fades out when you scroll past.
+            </p>
           </div>
 
-          {/* Desktop toggle to view both landscape & portrait reels */}
           <div
             className="hidden items-center gap-1 rounded-full border p-1 md:inline-flex"
             style={{
@@ -261,7 +242,6 @@ export default function IntroReelSection() {
           </div>
         </div>
 
-        {/* Mobile: always portrait (9:16) */}
         <div className="md:hidden">
           <ReelPlayer
             src="/media/intro-portrait.mp4"
@@ -271,7 +251,6 @@ export default function IntroReelSection() {
           />
         </div>
 
-        {/* Laptop / Desktop: landscape default, toggleable to portrait */}
         <div className="hidden md:block">
           {desktopFormat === 'landscape' ? (
             <ReelPlayer

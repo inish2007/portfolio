@@ -1,9 +1,27 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, ChevronLeft, ChevronRight, Play, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import { GithubIcon } from '../components/SocialIcons';
+import MeshDemo from '../components/MeshDemo';
 
-function ProjectSlideshow({ slides, title }) {
+function handleSpotlightMove(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+}
+
+function withViewTransition(callback) {
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (typeof document.startViewTransition === 'function' && !prefersReduced) {
+    document.startViewTransition(callback);
+  } else {
+    callback();
+  }
+}
+
+function ProjectSlideshow({ slides, title, onZoom }) {
   const [index, setIndex] = useState(0);
   const total = slides.length;
   const current = slides[index];
@@ -20,7 +38,7 @@ function ProjectSlideshow({ slides, title }) {
 
   return (
     <div
-      className="relative aspect-[16/10] w-full overflow-hidden border-b"
+      className="group relative aspect-[16/10] w-full overflow-hidden border-b"
       style={{
         borderColor: 'var(--border-subtle)',
         background: 'radial-gradient(ellipse 90% 80% at 50% 50%, #1e293b 0%, #090d16 100%)',
@@ -29,15 +47,20 @@ function ProjectSlideshow({ slides, title }) {
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
     >
-      <div className="flex h-full w-full items-center justify-center p-2">
+      <button
+        type="button"
+        onClick={() => onZoom(slides, index, title)}
+        aria-label={`Inspect ${current.label} full size`}
+        className="flex h-full w-full cursor-zoom-in items-center justify-center p-2"
+      >
         <img
           src={current.src}
           alt={current.alt}
           loading="lazy"
           decoding="async"
-          className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg"
+          className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
         />
-      </div>
+      </button>
 
       {/* Caption pill */}
       <span
@@ -49,6 +72,14 @@ function ProjectSlideshow({ slides, title }) {
         }}
       >
         {current.label}
+      </span>
+
+      {/* Zoom hint icon */}
+      <span
+        className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100"
+        aria-hidden="true"
+      >
+        <Maximize2 size={13} />
       </span>
 
       {/* Prev / Next arrows */}
@@ -88,6 +119,89 @@ function ProjectSlideshow({ slides, title }) {
             }}
           />
         ))}
+      </div>
+    </div>
+  );
+}
+
+function ImageLightbox({ data, onClose, onChangeIndex }) {
+  const { slides, index, title } = data;
+  const current = slides[index];
+  const canNavigate = slides.length > 1;
+
+  useEffect(() => {
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+      if (canNavigate && event.key === 'ArrowLeft') {
+        onChangeIndex((index - 1 + slides.length) % slides.length);
+      }
+      if (canNavigate && event.key === 'ArrowRight') {
+        onChangeIndex((index + 1) % slides.length);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [canNavigate, index, slides.length, onClose, onChangeIndex]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-xs"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} screenshot viewer`}
+    >
+      <div
+        className="surface-card relative w-full max-w-4xl overflow-hidden"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <div
+          className="flex items-center justify-between border-b px-5 py-3"
+          style={{ borderColor: 'var(--border-subtle)' }}
+        >
+          <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+            {title}
+            {current.label ? ` — ${current.label}` : ''}
+          </p>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close screenshot viewer"
+            className="rounded-lg p-1"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="relative flex items-center justify-center bg-slate-950 p-3 sm:p-5">
+          <img
+            src={current.src}
+            alt={current.alt}
+            className="max-h-[75svh] w-auto max-w-full rounded-lg object-contain"
+          />
+
+          {canNavigate && (
+            <>
+              <button
+                type="button"
+                onClick={() => onChangeIndex((index - 1 + slides.length) % slides.length)}
+                aria-label="Previous screenshot"
+                className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeIndex((index + 1) % slides.length)}
+                aria-label="Next screenshot"
+                className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -153,6 +267,15 @@ function VideoModal({ project, onClose }) {
 
 export default function ProjectsSection() {
   const [videoProject, setVideoProject] = useState(null);
+  const [lightbox, setLightbox] = useState(null);
+
+  const openLightbox = (slides, index, title) => {
+    withViewTransition(() => setLightbox({ slides, index, title }));
+  };
+
+  const closeLightbox = () => {
+    withViewTransition(() => setLightbox(null));
+  };
 
   return (
     <section
@@ -169,14 +292,14 @@ export default function ProjectsSection() {
             Featured Projects
           </p>
           <h2
-            className="mt-2 text-3xl font-bold tracking-tight"
+            className="mt-2 text-3xl font-bold"
             style={{ color: 'var(--text-primary)' }}
           >
             Selected Work
           </h2>
           <p className="mt-2.5 text-base" style={{ color: 'var(--text-secondary)' }}>
             Engineering projects pulled from my public GitHub repositories with clear scope and
-            individual ownership.
+            individual ownership. Click any screenshot to inspect full size.
           </p>
         </div>
 
@@ -184,15 +307,28 @@ export default function ProjectsSection() {
           {PROJECTS.map((project) => (
             <article
               key={project.id}
-              className="surface-card surface-card-interactive flex h-full flex-col overflow-hidden"
+              onMouseMove={handleSpotlightMove}
+              className="surface-card surface-card-interactive spotlight-card flex h-full flex-col overflow-hidden"
             >
-              {/* Interactive slideshow if slides exist, else single 16:10 image if present */}
               {project.slides && project.slides.length > 0 ? (
-                <ProjectSlideshow slides={project.slides} title={project.title} />
+                <ProjectSlideshow
+                  slides={project.slides}
+                  title={project.title}
+                  onZoom={openLightbox}
+                />
               ) : (
                 project.image && (
-                  <div
-                    className="aspect-[16/10] w-full overflow-hidden border-b"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openLightbox(
+                        [{ src: project.image, alt: project.imageAlt, label: project.title }],
+                        0,
+                        project.title
+                      )
+                    }
+                    aria-label={`Inspect ${project.title} screenshot full size`}
+                    className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden border-b"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <img
@@ -202,9 +338,15 @@ export default function ProjectsSection() {
                       decoding="async"
                       width={640}
                       height={400}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
                     />
-                  </div>
+                    <span
+                      className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    >
+                      <Maximize2 size={13} />
+                    </span>
+                  </button>
                 )
               )}
 
@@ -260,7 +402,6 @@ export default function ProjectsSection() {
                   ))}
                 </div>
 
-                {/* Actions: hide Live Demo completely when null */}
                 <div
                   className="mt-auto flex flex-wrap items-center gap-4 border-t pt-4 text-sm font-medium"
                   style={{ borderColor: 'var(--border-subtle)' }}
@@ -304,10 +445,23 @@ export default function ProjectsSection() {
             </article>
           ))}
         </div>
+
+        {/* Standout RescueMesh store-and-forward illustration */}
+        <MeshDemo />
       </div>
 
       {videoProject && (
         <VideoModal project={videoProject} onClose={() => setVideoProject(null)} />
+      )}
+
+      {lightbox && (
+        <ImageLightbox
+          data={lightbox}
+          onClose={closeLightbox}
+          onChangeIndex={(nextIdx) =>
+            setLightbox((prev) => (prev ? { ...prev, index: nextIdx } : null))
+          }
+        />
       )}
     </section>
   );
