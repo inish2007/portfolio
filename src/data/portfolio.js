@@ -184,10 +184,12 @@ export const ACHIEVEMENTS = [
     icon: 'briefcase',
     title: 'Freelancing',
     summary:
-      'Designed and built the responsive landing page for Cupcakes Amore bakery in Chennai.',
-    meta: 'Client Web Delivery',
-    link: 'https://github.com/inish2007/web-lancing',
-    linkLabel: 'View repo',
+      'Delivered Cupcakes Amore (bakery site, Chennai) and an editable artist portfolio landing page built with Astro, CSS & JS.',
+    meta: '2 Client Sites',
+    link: 'https://landing-page-build-pied.vercel.app',
+    linkLabel: 'Live site',
+    secondaryLink: 'https://github.com/inish2007/web-lancing',
+    secondaryLinkLabel: 'Cupcakes repo',
   },
 ];
 

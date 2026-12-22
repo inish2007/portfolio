@@ -171,7 +171,7 @@ export default function AchievementsSection() {
                 </p>
 
                 <div
-                  className="mt-4 flex items-center justify-between gap-2 border-t pt-3.5 text-xs"
+                  className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-xs"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   <span
@@ -180,18 +180,32 @@ export default function AchievementsSection() {
                   >
                     {item.meta}
                   </span>
-                  {item.link && item.linkLabel && (
-                    <a
-                      href={item.link}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-0.5 font-medium whitespace-nowrap"
-                      style={{ color: 'var(--accent-text)' }}
-                    >
-                      {item.linkLabel}
-                      {isExternal && <ArrowUpRight size={13} />}
-                    </a>
-                  )}
+                  <div className="flex flex-wrap items-center gap-3">
+                    {item.link && item.linkLabel && (
+                      <a
+                        href={item.link}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        className="inline-flex items-center gap-0.5 font-medium whitespace-nowrap"
+                        style={{ color: 'var(--accent-text)' }}
+                      >
+                        {item.linkLabel}
+                        {isExternal && <ArrowUpRight size={13} />}
+                      </a>
+                    )}
+                    {item.secondaryLink && item.secondaryLinkLabel && (
+                      <a
+                        href={item.secondaryLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 font-medium whitespace-nowrap"
+                        style={{ color: 'var(--text-secondary)' }}
+                      >
+                        {item.secondaryLinkLabel}
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             );
