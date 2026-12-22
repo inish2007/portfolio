@@ -31,6 +31,10 @@
   --shadow-accent: 0 8px 24px -8px rgba(37, 99, 235, 0.4);
   --nav-bg: rgba(9, 13, 22, 0.86);
   --portrait-bg: radial-gradient(ellipse 85% 75% at 50% 30%, #1e293b 0%, #0f172a 70%, #090d16 100%);
+  --portrait-frame-bg: #0b1120;
+  --portrait-frame-border: rgba(255, 255, 255, 0.08);
+  --portrait-frame-highlight: rgba(255, 255, 255, 0.12);
+  --portrait-fade: #090d16;
   --hero-spot: radial-gradient(ellipse 65% 58% at 72% 36%, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0.04) 42%, transparent 72%);
   color-scheme: dark;
 }
@@ -62,6 +66,10 @@
   --shadow-accent: 0 8px 20px -8px rgba(37, 99, 235, 0.28);
   --nav-bg: rgba(248, 250, 252, 0.9);
   --portrait-bg: radial-gradient(ellipse 85% 75% at 50% 25%, #e2e8f0 0%, #f1f5f9 75%, #ffffff 100%);
+  --portrait-frame-bg: #f1f5f9;
+  --portrait-frame-border: #e2e8f0;
+  --portrait-frame-highlight: rgba(255, 255, 255, 0.9);
+  --portrait-fade: #f8fafc;
   --hero-spot: radial-gradient(ellipse 65% 58% at 72% 36%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0.025) 45%, transparent 72%);
   color-scheme: light;
 }

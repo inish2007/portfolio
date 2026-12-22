@@ -109,17 +109,18 @@ export const PROJECTS = [
     category: 'AI/ML · Computer Vision',
     problem:
       'In-browser squat biomechanics & injury coach via MediaPipe Pose.',
-    role: 'AI/ML — fine-tuned Nemotron & MediaPipe on 2,000+ images.',
+    role: 'AI/ML — fine-tuned Nemotron & built a MediaPipe pose pipeline on 2,000+ images.',
     tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
     githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
     liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',
     image: '/projects/form-ai.jpg',
+    imageLabel: 'Pose Biomechanics',
     imageAlt: 'FORM AI real-time squat biomechanics coach interface',
   },
 ];
 
 /*
- * SKILLS — Strictly grouped, NO percentage bars
+ * SKILLS — Strictly grouped, balanced density, NO percentage bars
  */
 export const SKILL_GROUPS = [
   {
@@ -128,30 +129,29 @@ export const SKILL_GROUPS = [
   },
   {
     category: 'AI / ML & Automation',
-    items: ['AI Fine-Tuning', 'Prompt Engineering', 'Google Colab', 'n8n'],
+    items: ['PyTorch', 'MediaPipe', 'Hugging Face', 'RAG', 'AI Fine-Tuning', 'n8n'],
   },
   {
-    category: 'Frameworks & Styling',
-    items: ['React', 'Node.js', 'Astro', 'Tailwind CSS'],
+    category: 'Frameworks & Backend',
+    items: ['React', 'Node.js', 'Astro', 'Tailwind CSS', 'Jetpack Compose'],
   },
   {
-    category: 'Tools & Infrastructure',
-    items: ['Git', 'Docker', 'Linux'],
+    category: 'Databases & Infrastructure',
+    items: ['PostgreSQL', 'Supabase', 'Git', 'Docker', 'Linux'],
   },
 ];
 
 /*
- * ACHIEVEMENTS — 4-card overview (NCC certificate removed per request)
+ * ACHIEVEMENTS — Uniform 4-card overview (single-line footers)
  */
 export const ACHIEVEMENTS = [
   {
     id: 'patent',
     icon: 'award',
     title: 'Patent & Research',
-    featured: true,
     summary:
       'Co-inventor on published Indian patent application IN202641142647 A1 (Locatra Extension: XR Digital Twin); research paper under review.',
-    meta: 'Patent App. · Dec 2026',
+    meta: 'Dec 2026',
     link: null,
     linkLabel: null,
   },
@@ -159,7 +159,6 @@ export const ACHIEVEMENTS = [
     id: 'hackathons',
     icon: 'trophy',
     title: 'Hackathons & Expos',
-    featured: true,
     summary:
       'Top 3 of 40 at AiMORA 2026 (RescueMesh AI). Also competed in SIH 2025, INNOHACK 2.0, SIGNAL SHIFT 2K26 & HACKXPRESS 1.0.',
     meta: 'Top 3 · AiMORA',
@@ -182,11 +181,11 @@ export const ACHIEVEMENTS = [
     title: 'Freelancing',
     summary:
       'Delivered Cupcakes Amore (bakery site, Chennai) and an editable artist portfolio landing page built with Astro, CSS & JS.',
-    meta: '2 Client Sites',
+    meta: '2 Sites',
     link: 'https://landing-page-build-pied.vercel.app',
-    linkLabel: 'Live site',
+    linkLabel: 'Artist Live',
     secondaryLink: 'https://github.com/inish2007/web-lancing',
-    secondaryLinkLabel: 'Cupcakes repo',
+    secondaryLinkLabel: 'Cupcakes',
   },
 ];
 

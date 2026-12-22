@@ -47,20 +47,22 @@ function ProjectSlideshow({ slides, title, onZoom }) {
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
     >
-      <button
-        type="button"
-        onClick={() => onZoom(slides, index, title)}
-        aria-label={`Inspect ${current.label} full size`}
-        className="flex h-full w-full cursor-zoom-in items-center justify-center p-2"
-      >
-        <img
-          src={current.src}
-          alt={current.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
-        />
-      </button>
+      <div className="flex h-full w-full items-center justify-center p-2.5">
+        <button
+          type="button"
+          onClick={() => onZoom(slides, index, title)}
+          aria-label={`Inspect ${current.label} full size`}
+          className="flex h-full w-full cursor-zoom-in items-center justify-center"
+        >
+          <img
+            src={current.src}
+            alt={current.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
+          />
+        </button>
+      </div>
 
       {/* Caption pill */}
       <span
@@ -318,35 +320,59 @@ export default function ProjectsSection() {
                 />
               ) : (
                 project.image && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLightbox(
-                        [{ src: project.image, alt: project.imageAlt, label: project.title }],
-                        0,
-                        project.title
-                      )
-                    }
-                    aria-label={`Inspect ${project.title} screenshot full size`}
-                    className="group relative aspect-[16/9] w-full cursor-zoom-in overflow-hidden border-b"
-                    style={{ borderColor: 'var(--border-subtle)' }}
+                  <div
+                    className="group relative aspect-[16/9] w-full overflow-hidden border-b"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      background:
+                        'radial-gradient(ellipse 90% 80% at 50% 50%, #1e293b 0%, #090d16 100%)',
+                    }}
                   >
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      width={640}
-                      height={400}
-                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-                    />
+                    <div className="flex h-full w-full items-center justify-center p-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openLightbox(
+                            [{ src: project.image, alt: project.imageAlt, label: project.title }],
+                            0,
+                            project.title
+                          )
+                        }
+                        aria-label={`Inspect ${project.title} screenshot full size`}
+                        className="flex h-full w-full cursor-zoom-in items-center justify-center"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          width={640}
+                          height={360}
+                          className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
+                        />
+                      </button>
+                    </div>
+
+                    {project.imageLabel && (
+                      <span
+                        className="pointer-events-none absolute left-2.5 top-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-sm"
+                        style={{
+                          backgroundColor: 'rgba(9, 13, 22, 0.78)',
+                          borderColor: 'rgba(148, 163, 184, 0.28)',
+                          color: '#f8fafc',
+                        }}
+                      >
+                        {project.imageLabel}
+                      </span>
+                    )}
+
                     <span
                       className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100"
                       aria-hidden="true"
                     >
                       <Maximize2 size={13} />
                     </span>
-                  </button>
+                  </div>
                 )
               )}
 

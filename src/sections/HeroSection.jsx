@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, Check, Copy, FileText, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Award, Check, Copy, FileText, Mail, Play } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
@@ -7,17 +7,17 @@ const PROOF_CARDS = [
   {
     title: 'Top 3 of 40',
     subtitle: 'AiMORA Project Expo 2026',
-    href: '#achievement-hackathons',
+    href: '#achievements',
   },
   {
     title: 'Patent application',
     subtitle: 'Published · Co-inventor',
-    href: '#achievement-patent',
+    href: '#achievements',
   },
   {
     title: 'RescueMesh-AI',
     subtitle: 'Offline-first Android app',
-    href: '#project-rescuemesh-ai',
+    href: '#projects',
   },
 ];
 
@@ -92,8 +92,8 @@ export default function HeroSection() {
               Python &middot; TypeScript &middot; React &middot; Node.js &middot; Kotlin &middot; SQL
             </p>
 
-            {/* Primary CTAs — single line */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            {/* Primary & Quick-Jump CTAs */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <a href="#projects" className="btn-primary min-h-11 sm:min-h-0">
                 View Projects
                 <ArrowRight size={16} />
@@ -105,6 +105,14 @@ export default function HeroSection() {
               >
                 <FileText size={16} />
                 Download Resume
+              </a>
+              <a href="#certificate-album" className="btn-secondary min-h-11 sm:min-h-0">
+                <Award size={15} />
+                Certificates
+              </a>
+              <a href="#intro-reel" className="btn-secondary min-h-11 sm:min-h-0">
+                <Play size={14} />
+                Watch Intro
               </a>
             </div>
 
@@ -142,42 +150,46 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column (40%) — CSS-framed existing portrait */}
+          {/* Right Column (40%) — Single-border backlit portrait frame */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div
-              className="surface-card relative w-full max-w-[248px] overflow-hidden p-2 sm:max-w-[264px]"
-              style={{ background: 'var(--portrait-bg)' }}
+              className="relative aspect-[3/4] w-full max-w-[256px] overflow-hidden rounded-2xl border sm:max-w-[272px]"
+              style={{
+                backgroundColor: 'var(--portrait-frame-bg)',
+                borderColor: 'var(--portrait-frame-border)',
+                boxShadow: 'inset 0 1px 0 var(--portrait-frame-highlight), var(--shadow-card)',
+              }}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-400/20">
-                <img
-                  src={PROFILE.portrait.src}
-                  alt={PROFILE.portrait.alt}
-                  width={PROFILE.portrait.width}
-                  height={PROFILE.portrait.height}
-                  loading="eager"
-                  decoding="async"
-                  className="h-full w-full object-cover object-[50%_10%]"
-                />
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(9, 13, 22, 0.55) 0%, rgba(9, 13, 22, 0) 35%)',
-                  }}
-                  aria-hidden="true"
-                />
-              </div>
-
+              {/* Subtle #2563EB backlight behind shoulders */}
               <div
-                className="absolute bottom-3 left-3 right-3 rounded-xl border px-3 py-1.5 text-center text-xs font-medium backdrop-blur-md"
+                className="pointer-events-none absolute inset-0"
                 style={{
-                  backgroundColor: 'rgba(17, 24, 39, 0.86)',
-                  borderColor: 'rgba(148, 163, 184, 0.28)',
-                  color: '#F8FAFC',
+                  background:
+                    'radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.22), transparent 68%)',
                 }}
-              >
-                {PROFILE.focusPill}
-              </div>
+                aria-hidden="true"
+              />
+
+              {/* Tighter portrait crop */}
+              <img
+                src={PROFILE.portrait.src}
+                alt={PROFILE.portrait.alt}
+                width={PROFILE.portrait.width}
+                height={PROFILE.portrait.height}
+                loading="eager"
+                decoding="async"
+                className="relative z-10 h-full w-full scale-[1.06] object-cover object-top"
+              />
+
+              {/* Seamless bottom gradient fade */}
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24"
+                style={{
+                  background:
+                    'linear-gradient(to top, var(--portrait-fade) 0%, transparent 100%)',
+                }}
+                aria-hidden="true"
+              />
             </div>
           </div>
         </div>
@@ -191,7 +203,10 @@ export default function HeroSection() {
               className="surface-card surface-card-interactive flex min-h-11 items-center justify-between gap-3 px-4 py-3 transition-colors"
             >
               <div className="min-w-0">
-                <p className="text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                <p
+                  className="text-sm font-semibold leading-snug"
+                  style={{ color: 'var(--text-primary)' }}
+                >
                   {card.title}
                 </p>
                 <p className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>

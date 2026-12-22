@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { Check, CheckCircle2, Copy, Loader2, Mail, Send } from 'lucide-react';
+import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
@@ -174,53 +174,80 @@ export default function ContactSection() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="surface-card surface-card-interactive flex items-center gap-3.5 p-5"
+              className="surface-card surface-card-interactive flex items-center justify-between gap-3.5 p-5"
             >
-              <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
-                style={{
-                  backgroundColor: 'var(--bg-subtle)',
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--text-primary)',
-                }}
-              >
-                <LinkedinIcon size={18} />
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+                  style={{
+                    backgroundColor: 'var(--bg-subtle)',
+                    borderColor: 'var(--border-strong)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <LinkedinIcon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    LinkedIn
+                  </p>
+                  <p className="truncate text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    linkedin.com/in/k-inish-kumar
+                  </p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  LinkedIn
-                </p>
-                <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  linkedin.com/in/k-inish-kumar
-                </p>
-              </div>
+              <ArrowUpRight size={16} className="shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
             </a>
 
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="surface-card surface-card-interactive flex items-center gap-3.5 p-5"
+              className="surface-card surface-card-interactive flex items-center justify-between gap-3.5 p-5"
             >
+              <div className="flex min-w-0 items-center gap-3.5">
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
+                  style={{
+                    backgroundColor: 'var(--bg-subtle)',
+                    borderColor: 'var(--border-strong)',
+                    color: 'var(--text-primary)',
+                  }}
+                >
+                  <GithubIcon size={18} />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    GitHub
+                  </p>
+                  <p className="truncate text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    github.com/inish2007
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight size={16} className="shrink-0" style={{ color: 'var(--text-muted)' }} aria-hidden="true" />
+            </a>
+
+            <div className="surface-card flex items-center gap-3.5 p-5">
               <div
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border"
                 style={{
-                  backgroundColor: 'var(--bg-subtle)',
-                  borderColor: 'var(--border-strong)',
-                  color: 'var(--text-primary)',
+                  backgroundColor: 'var(--status-green-bg)',
+                  borderColor: 'var(--status-green-border)',
+                  color: 'var(--status-green)',
                 }}
               >
-                <GithubIcon size={18} />
+                <MapPin size={18} />
               </div>
               <div>
                 <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-                  GitHub
+                  Location &amp; Availability
                 </p>
                 <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  github.com/inish2007
+                  Chennai, India &middot; Open to remote &amp; relocation
                 </p>
               </div>
-            </a>
+            </div>
           </div>
 
           {/* Contact Form */}
