@@ -102,7 +102,7 @@ export default function ContactSection() {
       setFormState({ name: '', email: '', message: '', website: '' });
     } catch (error) {
       console.error('EmailJS error:', error);
-      setErrorMsg(error?.text || `Could not send message. Please email ${PROFILE.email} directly.`);
+      setErrorMsg(`Message couldn't be sent right now—please email me directly at ${PROFILE.email}.`);
       setStatus('error');
     }
   };
