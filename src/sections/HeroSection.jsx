@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowRight, Award, Check, Copy, FileText, Mail, Play } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, Copy, FileText, Mail, Play } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
@@ -92,8 +92,8 @@ export default function HeroSection() {
               Python &middot; TypeScript &middot; React &middot; Node.js &middot; Kotlin &middot; SQL
             </p>
 
-            {/* Primary & Quick-Jump CTAs */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+            {/* 3-Tier CTA Hierarchy: Primary + Secondary + Ghost */}
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a href="#projects" className="btn-primary min-h-11 sm:min-h-0">
                 View Projects
                 <ArrowRight size={16} />
@@ -106,12 +106,21 @@ export default function HeroSection() {
                 <FileText size={16} />
                 Download Resume
               </a>
-              <a href="#certificate-album" className="btn-secondary min-h-11 sm:min-h-0">
-                <Award size={15} />
-                Certificates
-              </a>
-              <a href="#intro-reel" className="btn-secondary min-h-11 sm:min-h-0">
-                <Play size={14} />
+              <a
+                href="#intro-reel"
+                className="hero-social-link inline-flex min-h-11 items-center gap-2 whitespace-nowrap px-3 py-2 text-sm font-medium sm:min-h-0"
+              >
+                <span
+                  className="flex h-6 w-6 items-center justify-center rounded-full border"
+                  style={{
+                    borderColor: 'var(--border-strong)',
+                    backgroundColor: 'var(--bg-surface)',
+                    color: 'var(--text-primary)',
+                  }}
+                  aria-hidden="true"
+                >
+                  <Play size={10} className="translate-x-[0.5px] fill-current" />
+                </span>
                 Watch Intro
               </a>
             </div>
