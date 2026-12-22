@@ -2,9 +2,9 @@ export const PROFILE = {
   name: 'K Inish Kumar',
   monogram: 'IK',
   role: 'AI/ML & Full-Stack Developer',
-  availability: 'Open to Internships',
+  availability: 'Open to Software Engineering Internships',
   intro:
-    'B.Tech CSE (AI & ML) student building practical software and intelligent web applications — from machine learning workflows to clean, responsive interfaces.',
+    'B.Tech CSE (AI & ML) undergraduate with hands-on experience in backend APIs, Android development, automated testing, and ML data pipelines.',
   college: 'SRM Institute of Science and Technology, Ramapuram',
   degree: 'B.Tech in Computer Science Engineering (AI & ML)',
   cgpa: '7.8 / 10.0',
@@ -14,12 +14,12 @@ export const PROFILE = {
   github: 'https://github.com/inish2007',
   linkedin: 'https://www.linkedin.com/in/k-inish-kumar/',
   resumeUrl: '/resume.pdf',
-  focusPill: 'Current Focus: AI/ML Engineer',
+  focusPill: 'Focus: ML, APIs & Android',
   portrait: {
     src: '/profile-cutout.webp',
     alt: 'Portrait of K Inish Kumar in a black blazer and white shirt',
-    width: 864,
-    height: 1152,
+    width: 770,
+    height: 1027,
   },
   about:
     'I am a B.Tech CSE (AI & ML) student at SRM Institute of Science and Technology, Ramapuram (Expected May 2029 · CGPA 7.8/10). Co-inventor on a published Indian patent application (Locatra Extension: XR Digital Twin) and Top 3 finalist out of 40 teams at AiMORA 2026. I focus on backend APIs, Android systems, automated testing, and practical ML data pipelines.',

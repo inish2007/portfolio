@@ -25,7 +25,10 @@ export default function HeroSection() {
       {/* Soft blue spotlight (page-wide 24px grid shows through underneath) */}
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-page relative flex min-h-[calc(100svh-4rem)] items-center py-10 md:py-12">
+      <div
+        className="container-page relative flex items-center py-8 md:py-10"
+        style={{ minHeight: 'min(calc(100svh - 4rem), 720px)' }}
+      >
         <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
@@ -118,13 +121,17 @@ export default function HeroSection() {
 
             {/* Compact high-signal proof strip */}
             <p
-              className="font-mono-code mt-5 border-t pt-4 text-xs"
+              className="font-mono-code mt-5 border-t pt-4 text-sm"
               style={{
                 borderColor: 'var(--border-subtle)',
-                color: 'var(--text-secondary)',
+                color: 'var(--proof-text)',
               }}
             >
-              Patent app. published &middot; Top 3/40 AiMORA &middot; Secretary, INNOV8
+              Patent app. published &middot;{' '}
+              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                Top 3/40
+              </span>{' '}
+              AiMORA &middot; Secretary, INNOV8
             </p>
           </div>
 
@@ -142,7 +149,7 @@ export default function HeroSection() {
                   height={PROFILE.portrait.height}
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full object-cover object-[50%_20%]"
+                  className="h-full w-full origin-bottom scale-[1.10] object-cover object-top"
                 />
                 <div
                   className="pointer-events-none absolute inset-0"
