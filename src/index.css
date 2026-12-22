@@ -271,6 +271,64 @@
   }
 }
 
+/* ===== NAVBAR SCROLL GLASS, GLIDING PILL & ICON MICRO-MOTION ===== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  isolation: isolate;
+}
+
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--bg-primary) 86%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.nav.is-scrolled::before {
+  opacity: 1;
+}
+
+.nav-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 8px;
+  background-color: var(--accent-soft);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-pill {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms ease;
+  }
+
+  .nav-btn svg {
+    transition: transform 250ms ease;
+  }
+
+  .theme-btn:hover svg {
+    transform: rotate(45deg);
+  }
+
+  .resume-btn:hover svg {
+    transform: translateY(2px);
+  }
+}
+
 /* ===== SCROLL PROGRESS BAR ===== */
 .scroll-progress-bar {
   position: absolute;

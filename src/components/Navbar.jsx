@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
@@ -19,11 +19,45 @@ export default function Navbar({
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [hoveredId, setHoveredId] = useState(null);
+  const [pillStyle, setPillStyle] = useState({ x: 0, width: 0, opacity: 0 });
+
+  const navListRef = useRef(null);
+  const linkRefs = useRef({});
+
+  const targetId = hoveredId ?? activeSection;
+
+  const updatePill = useCallback((id) => {
+    const el = linkRefs.current[id];
+    if (!el || !navListRef.current) {
+      setPillStyle((prev) => (prev.opacity === 0 ? prev : { ...prev, opacity: 0 }));
+      return;
+    }
+    setPillStyle({
+      x: el.offsetLeft,
+      width: el.offsetWidth,
+      opacity: 1,
+    });
+  }, []);
 
   useEffect(() => {
     if (recruiterView) return undefined;
+    const raf = requestAnimationFrame(() => updatePill(targetId));
+    return () => cancelAnimationFrame(raf);
+  }, [targetId, recruiterView, updatePill]);
 
+  useEffect(() => {
+    if (recruiterView) return undefined;
+    const onResize = () => updatePill(targetId);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, [targetId, recruiterView, updatePill]);
+
+  useEffect(() => {
     const onScroll = () => {
+      setIsScrolled(window.scrollY > 8);
+      if (recruiterView) return;
       const total = document.documentElement.scrollHeight - window.innerHeight;
       if (total <= 0) {
         setProgress(0);
@@ -32,27 +66,22 @@ export default function Navbar({
       setProgress(Math.min(1, Math.max(0, window.scrollY / total)));
     };
 
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [recruiterView]);
 
   return (
-    <header
-      className="no-print sticky top-0 z-50 border-b backdrop-blur-md"
-      style={{
-        backgroundColor: 'var(--nav-bg)',
-        borderColor: 'var(--border-subtle)',
-      }}
-    >
-      <div className="container-page flex h-16 items-center justify-between gap-4">
-        {/* Brand */}
+    <header className={`no-print nav ${isScrolled ? 'is-scrolled' : ''}`}>
+      <div className="container-page flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        {/* Left: Brand */}
         <a
           href="#hero"
           onClick={() => {
             if (recruiterView) onToggleRecruiterView();
             setMenuOpen(false);
           }}
-          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
+          className="flex shrink-0 items-center gap-2.5 justify-self-start whitespace-nowrap"
         >
           <span
             className="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tracking-tight text-white"
@@ -61,24 +90,50 @@ export default function Navbar({
           >
             {PROFILE.monogram}
           </span>
-          <span className="text-sm font-semibold tracking-tight" style={{ color: 'var(--text-primary)' }}>
+          <span
+            className="text-sm font-semibold tracking-tight"
+            style={{ color: 'var(--text-primary)' }}
+          >
             {PROFILE.name}
           </span>
         </a>
 
-        {/* Center Nav (hidden in recruiter mode) */}
-        {!recruiterView && (
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
+        {/* Center: Optically centered nav links with gliding pill (lg+) */}
+        {!recruiterView ? (
+          <nav
+            ref={navListRef}
+            onMouseLeave={() => setHoveredId(null)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                setHoveredId(null);
+              }
+            }}
+            className="relative hidden items-center gap-1 justify-self-center lg:flex"
+            aria-label="Primary navigation"
+          >
+            <span
+              className="nav-pill"
+              aria-hidden="true"
+              style={{
+                width: `${pillStyle.width}px`,
+                opacity: pillStyle.opacity,
+                transform: `translate3d(${pillStyle.x}px, 0, 0)`,
+              }}
+            />
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isHighlighted = targetId === item.id;
               return (
                 <a
                   key={item.id}
+                  ref={(el) => {
+                    linkRefs.current[item.id] = el;
+                  }}
                   href={`#${item.id}`}
-                  className="rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors"
+                  onMouseEnter={() => setHoveredId(item.id)}
+                  onFocus={() => setHoveredId(item.id)}
+                  className="relative z-10 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors"
                   style={{
-                    color: isActive ? 'var(--accent-text)' : 'var(--text-secondary)',
-                    backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
+                    color: isHighlighted ? 'var(--accent-text)' : 'var(--text-secondary)',
                   }}
                 >
                   {item.label}
@@ -86,10 +141,12 @@ export default function Navbar({
               );
             })}
           </nav>
+        ) : (
+          <span className="hidden lg:block" aria-hidden="true" />
         )}
 
-        {/* Right Controls */}
-        <div className="flex shrink-0 items-center gap-2">
+        {/* Right: Actions */}
+        <div className="flex shrink-0 items-center gap-2 justify-self-end">
           <button
             type="button"
             onClick={onToggleRecruiterView}
@@ -115,7 +172,7 @@ export default function Navbar({
             onClick={(event) => onToggleTheme(event)}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={theme === 'light'}
-            className="toggle-squash inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors"
+            className="nav-btn theme-btn toggle-squash inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -128,7 +185,7 @@ export default function Navbar({
           <a
             href={PROFILE.resumeUrl}
             download
-            className="btn-secondary hidden !py-1.5 !px-3 !text-xs sm:inline-flex"
+            className="nav-btn resume-btn btn-secondary hidden !py-1.5 !px-3 !text-xs sm:inline-flex"
           >
             <FileText size={14} />
             Resume PDF
