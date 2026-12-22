@@ -165,10 +165,10 @@ export default function App() {
         ) : (
           <>
             <HeroSection />
-            <IntroReelSection />
             <ProjectsSection />
             <SkillsSection />
             <AchievementsSection />
+            <IntroReelSection />
             <AboutSection />
             <ContactSection />
           </>

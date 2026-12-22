@@ -124,8 +124,7 @@ export default function HeroSection() {
                 color: 'var(--text-secondary)',
               }}
             >
-              Published Patent App. (IN202641142647 A1) &middot; Top 3/40 AiMORA 2026 &middot;
-              Secretary, INNOV8 Club
+              Patent app. published &middot; Top 3/40 AiMORA &middot; Secretary, INNOV8
             </p>
           </div>
 

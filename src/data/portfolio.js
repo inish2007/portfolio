@@ -14,12 +14,12 @@ export const PROFILE = {
   github: 'https://github.com/inish2007',
   linkedin: 'https://www.linkedin.com/in/k-inish-kumar/',
   resumeUrl: '/resume.pdf',
-  focusPill: 'Current Focus: Winning Hackathons & Mastering Skills',
+  focusPill: 'Current Focus: AI/ML Engineer',
   portrait: {
-    src: '/profile.jpg',
+    src: '/profile-cutout.webp',
     alt: 'Portrait of K Inish Kumar in a black blazer and white shirt',
-    width: 768,
-    height: 1024,
+    width: 864,
+    height: 1152,
   },
   about:
     'I am a B.Tech CSE (AI & ML) student at SRM Institute of Science and Technology, Ramapuram (Expected May 2029 · CGPA 7.8/10). Co-inventor on a published Indian patent application (Locatra Extension: XR Digital Twin) and Top 3 finalist out of 40 teams at AiMORA 2026. I focus on backend APIs, Android systems, automated testing, and practical ML data pipelines.',
@@ -32,19 +32,6 @@ export const PROFILE = {
  * - RescueMesh-AI uses `slides` + `videoUrl` for an interactive Android app slideshow & demo
  */
 export const PROJECTS = [
-  {
-    id: 'form-ai',
-    title: 'FORM AI',
-    category: 'AI/ML · Computer Vision',
-    problem:
-      'Real-time squat biomechanics and injury risk coaching running directly in the browser using MediaPipe Pose Landmarker.',
-    role: 'Instruction fine-tuned Nemotron on squat coaching datasets and built a Python MediaPipe pipeline processing 2,000+ images into CSVs.',
-    tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
-    githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
-    liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',
-    image: '/projects/form-ai.jpg',
-    imageAlt: 'FORM AI real-time squat biomechanics coach interface',
-  },
   {
     id: 'rescuemesh-ai',
     title: 'RescueMesh-AI',
@@ -87,7 +74,7 @@ export const PROJECTS = [
     category: 'EdTech · Full-Stack AI',
     problem:
       'AI-powered academic readiness dashboard, adaptive study planner, RAG assistant, quizzes, and live interview prep.',
-    role: 'Backend Developer (Team of 3) — auth, CRUD APIs, deterministic readiness/risk engine, planner-context API, and 100 passing test assertions.',
+    role: 'Backend Developer (3-person build) — auth, CRUD APIs, deterministic readiness/risk engine, planner-context API, and 100 passing test assertions.',
     tech: ['Node.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     githubUrl: 'https://github.com/inish2007/lunalearn',
     liveUrl: 'https://lunalearn-delta.vercel.app',
@@ -98,11 +85,6 @@ export const PROJECTS = [
         src: '/projects/lunalearn/interview.jpg',
         label: 'Interview Practice',
         alt: 'LunaLearn Interview Practice screen with Gemini Live Voice and Text Chat modes',
-      },
-      {
-        src: '/projects/lunalearn/dashboard.jpg',
-        label: 'Workspace Dashboard',
-        alt: 'LunaLearn Dashboard showing academic workspace, upcoming exams, and study planner',
       },
       {
         src: '/projects/lunalearn/learning.jpg',
@@ -120,6 +102,19 @@ export const PROJECTS = [
         alt: 'LunaLearn Settings screen with study preferences, focus hours, and theme toggle',
       },
     ],
+  },
+  {
+    id: 'form-ai',
+    title: 'FORM AI',
+    category: 'AI/ML · Computer Vision',
+    problem:
+      'Real-time squat biomechanics and injury risk coaching running directly in the browser using MediaPipe Pose Landmarker.',
+    role: 'Instruction fine-tuned Nemotron on squat coaching datasets and built a Python MediaPipe pipeline processing 2,000+ images into CSVs.',
+    tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
+    githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
+    liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',
+    image: '/projects/form-ai.jpg',
+    imageAlt: 'FORM AI real-time squat biomechanics coach interface',
   },
 ];
 

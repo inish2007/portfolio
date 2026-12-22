@@ -298,8 +298,7 @@ export default function ProjectsSection() {
             Selected Work
           </h2>
           <p className="mt-2.5 text-base" style={{ color: 'var(--text-secondary)' }}>
-            Engineering projects pulled from my public GitHub repositories with clear scope and
-            individual ownership. Click any screenshot to inspect full size.
+            What I built, and my role in each. Click any screenshot to inspect full size.
           </p>
         </div>
 
