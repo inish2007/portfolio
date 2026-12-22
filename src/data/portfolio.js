@@ -3,7 +3,7 @@ export const PROFILE = {
   role: 'AI/ML & Full-Stack Developer',
   availability: 'Open to Software Engineering Internships',
   intro:
-    'B.Tech CSE (AI & ML), Class of 2029, building backend APIs, Android apps and ML data pipelines.',
+    'B.Tech CSE (AI & ML), Class of 2029 · Secretary, INNOV8 Club. Building backend APIs, Android apps, and ML data pipelines.',
   college: 'SRM Institute of Science and Technology, Ramapuram',
   degree: 'B.Tech in Computer Science Engineering (AI & ML)',
   cgpa: '7.8 / 10.0',
@@ -22,7 +22,7 @@ export const PROFILE = {
     height: 1027,
   },
   about:
-    'I am a B.Tech CSE (AI & ML) student at SRM Institute of Science and Technology, Ramapuram (Expected May 2029 · CGPA 7.8/10). Co-inventor on a published Indian patent application (Locatra Extension: XR Digital Twin) and Top 3 finalist out of 40 teams at AiMORA 2026. I focus on backend APIs, Android systems, automated testing, and practical ML data pipelines.',
+    'I am a B.Tech CSE (AI & ML) student at SRM Institute of Science and Technology, Ramapuram (Expected May 2029 · CGPA 7.8/10). As Secretary of the INNOV8 Club, I run technical operations, coordinate hackathons, and mentor domain leads. I am also a co-inventor on a published Indian patent application (Locatra Extension: XR Digital Twin) and Top 3 finalist out of 40 teams at AiMORA 2026, focusing on backend APIs, Android systems, automated testing, and ML data pipelines.',
 };
 
 /*
