@@ -200,12 +200,12 @@ export const CERTIFICATES = [
     title: 'Getting Started with Artificial Intelligence',
     issuer: 'IBM SkillsBuild',
     category: 'Certification',
-    year: 'IBM Badge',
-    image: '/certificates/ibm-ai.png',
-    pdfUrl: null,
-    isBadge: true,
+    year: 'Feb 02, 2026',
+    image: '/certificates/ibm-ai.jpg',
+    isBadge: false,
+    verifyUrl: 'https://www.credly.com/badges/4868e767-3be9-44b6-a2a1-65656bd2dd17',
     description:
-      'Completed the IBM SkillsBuild foundational badge in Artificial Intelligence concepts and workflows.',
+      'Completed the IBM SkillsBuild foundational credential in Artificial Intelligence concepts and workflows.',
   },
   {
     id: 'sih-2025',

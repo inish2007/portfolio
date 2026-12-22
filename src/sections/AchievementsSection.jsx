@@ -88,6 +88,20 @@ function CertificateModal({ cert, onClose }) {
         >
           {cert.description}
         </p>
+
+        {cert.verifyUrl && (
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={cert.verifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              Verify on Credly
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );
