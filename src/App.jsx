@@ -40,7 +40,7 @@ export default function App() {
     }
     const meta = document.getElementById('meta-theme-color');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#090D16' : '#F8FAFC');
+      meta.setAttribute('content', theme === 'dark' ? '#050507' : '#F8FAFC');
     }
   }, [theme]);
 

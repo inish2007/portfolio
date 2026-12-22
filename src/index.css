@@ -4,13 +4,13 @@
 /* ===== DESIGN SYSTEM TOKENS ===== */
 :root,
 [data-theme="dark"] {
-  --bg-primary: #090d16;
-  --bg-surface: #111827;
-  --bg-surface-hover: #1e293b;
-  --bg-subtle: #0f172a;
-  --bg-subtle-tint: rgba(15, 23, 42, 0.48);
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.28);
+  --bg-primary: #050507;
+  --bg-surface: #0f1115;
+  --bg-surface-hover: #171a21;
+  --bg-subtle: #0a0b0e;
+  --bg-subtle-tint: rgba(10, 11, 14, 0.52);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
   --text-primary: #ffffff;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
@@ -24,18 +24,18 @@
   --status-green: #10b981;
   --status-green-bg: rgba(16, 185, 129, 0.12);
   --status-green-border: rgba(16, 185, 129, 0.35);
-  --grid-line: rgba(148, 163, 184, 0.045);
+  --grid-line: rgba(255, 255, 255, 0.038);
   --card-highlight: rgba(255, 255, 255, 0.07);
-  --spotlight-color: rgba(59, 130, 246, 0.12);
-  --shadow-card: 0 10px 30px -12px rgba(15, 23, 42, 0.65);
-  --shadow-accent: 0 8px 24px -8px rgba(37, 99, 235, 0.4);
-  --nav-bg: rgba(9, 13, 22, 0.86);
-  --portrait-bg: radial-gradient(ellipse 85% 75% at 50% 30%, #1e293b 0%, #0f172a 70%, #090d16 100%);
-  --portrait-frame-bg: #0b1120;
+  --spotlight-color: rgba(37, 99, 235, 0.14);
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.78);
+  --shadow-accent: 0 8px 24px -8px rgba(37, 99, 235, 0.45);
+  --nav-bg: rgba(5, 5, 7, 0.86);
+  --portrait-bg: radial-gradient(ellipse 85% 75% at 50% 30%, #171a21 0%, #0f1115 70%, #050507 100%);
+  --portrait-frame-bg: #0f1115;
   --portrait-frame-border: rgba(255, 255, 255, 0.08);
   --portrait-frame-highlight: rgba(255, 255, 255, 0.12);
-  --portrait-fade: #090d16;
-  --hero-spot: radial-gradient(ellipse 65% 58% at 72% 36%, rgba(37, 99, 235, 0.15) 0%, rgba(37, 99, 235, 0.04) 42%, transparent 72%);
+  --portrait-fade: #050507;
+  --hero-spot: radial-gradient(ellipse 65% 58% at 72% 36%, rgba(37, 99, 235, 0.16) 0%, rgba(37, 99, 235, 0.04) 42%, transparent 72%);
   color-scheme: dark;
 }
 
