@@ -12,7 +12,8 @@ export const PROFILE = {
   email: 'inishk3@gmail.com',
   github: 'https://github.com/inish2007',
   linkedin: 'https://www.linkedin.com/in/k-inish-kumar/',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '/K-INISH-KUMAR-RESUME.pdf',
+  resumeDownloadName: 'K INISH KUMAR RESUME.pdf',
   focusPill: 'Focus: ML, APIs & Android',
   portrait: {
     src: '/profile-cutout.webp',
@@ -36,8 +37,8 @@ export const PROJECTS = [
     title: 'RescueMesh-AI',
     category: 'Top 3 of 40 · AiMORA 2026',
     problem:
-      'Offline-first disaster-response Android app. Stores messages when a peer disconnects and sends them when it\'s back.',
-    role: 'Full-Stack Developer — peer discovery, Google Nearby Connections messaging, and local Room SOS persistence.',
+      'Offline-first Android disaster app. Stores messages when a peer disconnects and sends them on reconnect.',
+    role: 'Full-Stack — peer discovery, Nearby Connections & Room SOS storage.',
     tech: ['Kotlin', 'Compose', 'Room', 'Nearby'],
     githubUrl: 'https://github.com/inish2007/RescueMesh-AI',
     liveUrl: null,
@@ -72,8 +73,8 @@ export const PROJECTS = [
     title: 'LunaLearn',
     category: 'EdTech · Full-Stack AI',
     problem:
-      'AI-powered academic readiness dashboard, adaptive study planner, RAG assistant, quizzes, and live interview prep.',
-    role: 'Backend Developer (3-person build) — auth, CRUD APIs, deterministic readiness/risk engine, planner-context API, and 100 passing test assertions.',
+      'AI academic readiness dashboard with adaptive study planner, RAG assistant, quizzes & live interview prep.',
+    role: 'Backend (3-person build) — auth, readiness engine & 100 passing tests.',
     tech: ['Node.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     githubUrl: 'https://github.com/inish2007/lunalearn',
     liveUrl: 'https://lunalearn-delta.vercel.app',
@@ -107,8 +108,8 @@ export const PROJECTS = [
     title: 'FORM AI',
     category: 'AI/ML · Computer Vision',
     problem:
-      'Real-time squat biomechanics and injury risk coaching running directly in the browser using MediaPipe Pose Landmarker.',
-    role: 'Instruction fine-tuned Nemotron on squat coaching datasets and built a Python MediaPipe pipeline processing 2,000+ images into CSVs.',
+      'In-browser squat biomechanics and injury risk coach powered by MediaPipe Pose Landmarker.',
+    role: 'AI/ML — fine-tuned Nemotron & MediaPipe pipeline on 2,000+ images.',
     tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
     githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
     liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',

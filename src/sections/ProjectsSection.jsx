@@ -280,11 +280,11 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="section-block border-b"
+      className="section-block border-b !pt-12 md:!pt-14"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="container-page">
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-8 max-w-2xl">
           <p
             className="font-mono-code text-xs font-medium uppercase tracking-wider"
             style={{ color: 'var(--accent-text)' }}
@@ -349,7 +349,7 @@ export default function ProjectsSection() {
                 )
               )}
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5">
                 <p
                   className="font-mono-code text-xs font-medium"
                   style={{ color: 'var(--accent-text)' }}
@@ -358,21 +358,21 @@ export default function ProjectsSection() {
                 </p>
 
                 <h3
-                  className="mt-2 text-lg font-semibold tracking-tight"
+                  className="mt-1.5 text-lg font-semibold tracking-tight"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {project.title}
                 </h3>
 
                 <p
-                  className="mt-2 text-sm leading-relaxed"
+                  className="mt-1.5 text-sm leading-snug"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {project.problem}
                 </p>
 
                 <p
-                  className="mt-3 rounded-lg border px-3 py-2 text-xs leading-relaxed"
+                  className="mt-2.5 rounded-lg border px-2.5 py-1.5 text-xs leading-snug"
                   style={{
                     backgroundColor: 'var(--bg-subtle)',
                     borderColor: 'var(--border-subtle)',
@@ -385,11 +385,11 @@ export default function ProjectsSection() {
                   {project.role}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mt-3 flex flex-wrap gap-1.5">
                   {project.tech.map((item) => (
                     <span
                       key={item}
-                      className="font-mono-code rounded-full border px-2.5 py-0.5 text-xs font-medium"
+                      className="font-mono-code rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
                       style={{
                         backgroundColor: 'var(--bg-subtle)',
                         borderColor: 'var(--border-subtle)',
@@ -402,7 +402,7 @@ export default function ProjectsSection() {
                 </div>
 
                 <div
-                  className="mt-auto flex flex-wrap items-center gap-4 border-t pt-4 text-sm font-medium"
+                  className="mt-auto flex flex-wrap items-center gap-4 border-t pt-3 text-sm font-medium"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   {project.liveUrl && (

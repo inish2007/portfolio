@@ -33,7 +33,11 @@ export default function RecruiterView() {
           </div>
 
           <div className="no-print flex shrink-0 flex-wrap gap-2">
-            <a href={PROFILE.resumeUrl} download className="btn-primary !py-2 !px-3.5 !text-xs">
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeDownloadName}
+              className="btn-primary !py-2 !px-3.5 !text-xs"
+            >
               <FileText size={14} />
               Resume PDF
             </a>

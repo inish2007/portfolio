@@ -43,7 +43,7 @@ export default function HeroSection() {
       {/* Soft blue spotlight (page-wide 24px grid shows through underneath) */}
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-page relative pt-14 pb-12">
+      <div className="container-page relative pt-10 pb-8">
         <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
@@ -98,7 +98,11 @@ export default function HeroSection() {
                 View Projects
                 <ArrowRight size={16} />
               </a>
-              <a href={PROFILE.resumeUrl} download className="btn-secondary min-h-11 sm:min-h-0">
+              <a
+                href={PROFILE.resumeUrl}
+                download={PROFILE.resumeDownloadName}
+                className="btn-secondary min-h-11 sm:min-h-0"
+              >
                 <FileText size={16} />
                 Download Resume
               </a>
@@ -179,7 +183,7 @@ export default function HeroSection() {
         </div>
 
         {/* Full-width row of 3 compact proof cards below both columns */}
-        <div className="mt-8 grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="mt-6 grid w-full grid-cols-1 gap-4 md:grid-cols-3">
           {PROOF_CARDS.map((card) => (
             <a
               key={card.title}
