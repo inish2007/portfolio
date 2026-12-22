@@ -6,9 +6,9 @@ const publicDir = path.resolve(process.cwd(), 'public');
 const errors = [];
 
 // 1. Check resume PDF blocker
-const resumePath = path.join(publicDir, 'resume.pdf');
+const resumePath = path.join(publicDir, 'K-INISH-KUMAR-RESUME.pdf');
 if (!fs.existsSync(resumePath)) {
-  errors.push('Missing launch blocker: public/resume.pdf');
+  errors.push('Missing launch blocker: public/K-INISH-KUMAR-RESUME.pdf');
 }
 
 // 2. Check featured project screenshots

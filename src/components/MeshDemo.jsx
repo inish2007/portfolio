@@ -48,7 +48,7 @@ function StaticThreePanel() {
 export default function MeshDemo() {
   const containerRef = useRef(null);
   const timersRef = useRef([]);
-  const hasPlayedRef = useRef(false);
+  const inViewRef = useRef(false);
 
   const [prefersReduced, setPrefersReduced] = useState(
     () =>
@@ -76,6 +76,11 @@ export default function MeshDemo() {
       const id = window.setTimeout(() => setStep(idx + 2), ms);
       timersRef.current.push(id);
     });
+    // Loop continuously while visible
+    const loopId = window.setTimeout(() => {
+      if (inViewRef.current) runSequence();
+    }, 8400);
+    timersRef.current.push(loopId);
   };
 
   useEffect(() => {
@@ -85,9 +90,14 @@ export default function MeshDemo() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasPlayedRef.current) {
-          hasPlayedRef.current = true;
-          runSequence();
+        if (entry.isIntersecting) {
+          if (!inViewRef.current) {
+            inViewRef.current = true;
+            runSequence();
+          }
+        } else {
+          inViewRef.current = false;
+          clearTimers();
         }
       },
       { threshold: 0.35 }
@@ -95,6 +105,7 @@ export default function MeshDemo() {
 
     observer.observe(el);
     return () => {
+      inViewRef.current = false;
       observer.disconnect();
       clearTimers();
     };

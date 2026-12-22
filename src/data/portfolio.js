@@ -3,7 +3,7 @@ export const PROFILE = {
   role: 'AI/ML & Full-Stack Developer',
   availability: 'Open to Software Engineering Internships',
   intro:
-    'B.Tech CSE (AI & ML) undergraduate with hands-on experience in backend APIs, Android development, automated testing, and ML data pipelines.',
+    'B.Tech CSE (AI & ML), Class of 2029, building backend APIs, Android apps and ML data pipelines.',
   college: 'SRM Institute of Science and Technology, Ramapuram',
   degree: 'B.Tech in Computer Science Engineering (AI & ML)',
   cgpa: '7.8 / 10.0',
@@ -12,7 +12,8 @@ export const PROFILE = {
   email: 'inishk3@gmail.com',
   github: 'https://github.com/inish2007',
   linkedin: 'https://www.linkedin.com/in/k-inish-kumar/',
-  resumeUrl: '/resume.pdf',
+  resumeUrl: '/K-INISH-KUMAR-RESUME.pdf',
+  resumeDownloadName: 'K INISH KUMAR RESUME.pdf',
   focusPill: 'Focus: ML, APIs & Android',
   portrait: {
     src: '/profile-cutout.webp',
@@ -36,8 +37,8 @@ export const PROJECTS = [
     title: 'RescueMesh-AI',
     category: 'Top 3 of 40 · AiMORA 2026',
     problem:
-      'Offline-first disaster-response Android app. Stores messages when a peer disconnects and sends them when it\'s back.',
-    role: 'Full-Stack Developer — peer discovery, Google Nearby Connections messaging, and local Room SOS persistence.',
+      'Offline-first Android disaster app storing & forwarding peer messages.',
+    role: 'Full-Stack — peer discovery, Nearby & Room SOS storage.',
     tech: ['Kotlin', 'Compose', 'Room', 'Nearby'],
     githubUrl: 'https://github.com/inish2007/RescueMesh-AI',
     liveUrl: null,
@@ -72,8 +73,8 @@ export const PROJECTS = [
     title: 'LunaLearn',
     category: 'EdTech · Full-Stack AI',
     problem:
-      'AI-powered academic readiness dashboard, adaptive study planner, RAG assistant, quizzes, and live interview prep.',
-    role: 'Backend Developer (3-person build) — auth, CRUD APIs, deterministic readiness/risk engine, planner-context API, and 100 passing test assertions.',
+      'AI readiness dashboard with study planner, RAG assistant & interview prep.',
+    role: 'Backend (3-person build) — auth, readiness engine & 100 tests.',
     tech: ['Node.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     githubUrl: 'https://github.com/inish2007/lunalearn',
     liveUrl: 'https://lunalearn-delta.vercel.app',
@@ -107,50 +108,50 @@ export const PROJECTS = [
     title: 'FORM AI',
     category: 'AI/ML · Computer Vision',
     problem:
-      'Real-time squat biomechanics and injury risk coaching running directly in the browser using MediaPipe Pose Landmarker.',
-    role: 'Instruction fine-tuned Nemotron on squat coaching datasets and built a Python MediaPipe pipeline processing 2,000+ images into CSVs.',
+      'In-browser squat biomechanics & injury coach via MediaPipe Pose.',
+    role: 'AI/ML — fine-tuned Nemotron & built a MediaPipe pose pipeline on 2,000+ images.',
     tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
     githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
     liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',
     image: '/projects/form-ai.jpg',
+    imageLabel: 'Pose Biomechanics',
     imageAlt: 'FORM AI real-time squat biomechanics coach interface',
   },
 ];
 
 /*
- * SKILLS — Strictly grouped, NO percentage bars
+ * SKILLS — Strictly grouped, balanced density, NO percentage bars
  */
 export const SKILL_GROUPS = [
   {
     category: 'Languages & Web Core',
-    items: ['Python', 'C++', 'SQL', 'HTML', 'CSS', 'JavaScript'],
+    items: ['Python', 'TypeScript', 'Kotlin', 'C++', 'SQL', 'HTML', 'CSS', 'JavaScript'],
   },
   {
     category: 'AI / ML & Automation',
-    items: ['AI Fine-Tuning', 'Prompt Engineering', 'Google Colab', 'n8n'],
+    items: ['PyTorch', 'MediaPipe', 'Hugging Face', 'RAG', 'AI Fine-Tuning', 'n8n'],
   },
   {
-    category: 'Frameworks & Styling',
-    items: ['React', 'Astro', 'Tailwind CSS'],
+    category: 'Frameworks & Backend',
+    items: ['React', 'Node.js', 'Astro', 'Tailwind CSS', 'Jetpack Compose'],
   },
   {
-    category: 'Tools & Infrastructure',
-    items: ['Git', 'Docker', 'Linux'],
+    category: 'Databases & Infrastructure',
+    items: ['PostgreSQL', 'Supabase', 'Git', 'Docker', 'Linux'],
   },
 ];
 
 /*
- * ACHIEVEMENTS — 4-card overview (NCC certificate removed per request)
+ * ACHIEVEMENTS — Uniform 4-card overview (single-line footers)
  */
 export const ACHIEVEMENTS = [
   {
     id: 'patent',
     icon: 'award',
     title: 'Patent & Research',
-    featured: true,
     summary:
       'Co-inventor on published Indian patent application IN202641142647 A1 (Locatra Extension: XR Digital Twin); research paper under review.',
-    meta: 'Patent App. · Dec 2026',
+    meta: 'Dec 2026',
     link: null,
     linkLabel: null,
   },
@@ -158,7 +159,6 @@ export const ACHIEVEMENTS = [
     id: 'hackathons',
     icon: 'trophy',
     title: 'Hackathons & Expos',
-    featured: true,
     summary:
       'Top 3 of 40 at AiMORA 2026 (RescueMesh AI). Also competed in SIH 2025, INNOHACK 2.0, SIGNAL SHIFT 2K26 & HACKXPRESS 1.0.',
     meta: 'Top 3 · AiMORA',
@@ -181,11 +181,11 @@ export const ACHIEVEMENTS = [
     title: 'Freelancing',
     summary:
       'Delivered Cupcakes Amore (bakery site, Chennai) and an editable artist portfolio landing page built with Astro, CSS & JS.',
-    meta: '2 Client Sites',
+    meta: '2 Sites',
     link: 'https://landing-page-build-pied.vercel.app',
-    linkLabel: 'Live site',
+    linkLabel: 'Artist Live',
     secondaryLink: 'https://github.com/inish2007/web-lancing',
-    secondaryLinkLabel: 'Cupcakes repo',
+    secondaryLinkLabel: 'Cupcakes',
   },
 ];
 

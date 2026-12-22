@@ -38,7 +38,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
 
   return (
     <div
-      className="group relative aspect-[16/10] w-full overflow-hidden border-b"
+      className="group relative aspect-[16/9] w-full overflow-hidden border-b"
       style={{
         borderColor: 'var(--border-subtle)',
         background: 'radial-gradient(ellipse 90% 80% at 50% 50%, #1e293b 0%, #090d16 100%)',
@@ -47,20 +47,22 @@ function ProjectSlideshow({ slides, title, onZoom }) {
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
     >
-      <button
-        type="button"
-        onClick={() => onZoom(slides, index, title)}
-        aria-label={`Inspect ${current.label} full size`}
-        className="flex h-full w-full cursor-zoom-in items-center justify-center p-2"
-      >
-        <img
-          src={current.src}
-          alt={current.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
-        />
-      </button>
+      <div className="flex h-full w-full items-center justify-center p-2.5">
+        <button
+          type="button"
+          onClick={() => onZoom(slides, index, title)}
+          aria-label={`Inspect ${current.label} full size`}
+          className="flex h-full w-full cursor-zoom-in items-center justify-center"
+        >
+          <img
+            src={current.src}
+            alt={current.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
+          />
+        </button>
+      </div>
 
       {/* Caption pill */}
       <span
@@ -280,11 +282,11 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="section-block border-b"
+      className="section-block border-b !pt-12 md:!pt-14"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
       <div className="container-page">
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-8 max-w-2xl">
           <p
             className="font-mono-code text-xs font-medium uppercase tracking-wider"
             style={{ color: 'var(--accent-text)' }}
@@ -306,8 +308,9 @@ export default function ProjectsSection() {
           {PROJECTS.map((project) => (
             <article
               key={project.id}
+              id={`project-${project.id}`}
               onMouseMove={handleSpotlightMove}
-              className="surface-card surface-card-interactive spotlight-card flex h-full flex-col overflow-hidden"
+              className="surface-card surface-card-interactive spotlight-card scroll-mt-20 flex h-full flex-col overflow-hidden"
             >
               {project.slides && project.slides.length > 0 ? (
                 <ProjectSlideshow
@@ -317,62 +320,86 @@ export default function ProjectsSection() {
                 />
               ) : (
                 project.image && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openLightbox(
-                        [{ src: project.image, alt: project.imageAlt, label: project.title }],
-                        0,
-                        project.title
-                      )
-                    }
-                    aria-label={`Inspect ${project.title} screenshot full size`}
-                    className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden border-b"
-                    style={{ borderColor: 'var(--border-subtle)' }}
+                  <div
+                    className="group relative aspect-[16/9] w-full overflow-hidden border-b"
+                    style={{
+                      borderColor: 'var(--border-subtle)',
+                      background:
+                        'radial-gradient(ellipse 90% 80% at 50% 50%, #1e293b 0%, #090d16 100%)',
+                    }}
                   >
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      width={640}
-                      height={400}
-                      className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.02]"
-                    />
+                    <div className="flex h-full w-full items-center justify-center p-2.5">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openLightbox(
+                            [{ src: project.image, alt: project.imageAlt, label: project.title }],
+                            0,
+                            project.title
+                          )
+                        }
+                        aria-label={`Inspect ${project.title} screenshot full size`}
+                        className="flex h-full w-full cursor-zoom-in items-center justify-center"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt}
+                          loading="lazy"
+                          decoding="async"
+                          width={640}
+                          height={360}
+                          className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
+                        />
+                      </button>
+                    </div>
+
+                    {project.imageLabel && (
+                      <span
+                        className="pointer-events-none absolute left-2.5 top-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-sm"
+                        style={{
+                          backgroundColor: 'rgba(9, 13, 22, 0.78)',
+                          borderColor: 'rgba(148, 163, 184, 0.28)',
+                          color: '#f8fafc',
+                        }}
+                      >
+                        {project.imageLabel}
+                      </span>
+                    )}
+
                     <span
                       className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100"
                       aria-hidden="true"
                     >
                       <Maximize2 size={13} />
                     </span>
-                  </button>
+                  </div>
                 )
               )}
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-4">
                 <p
-                  className="font-mono-code text-xs font-medium"
+                  className="font-mono-code text-[11px] font-medium"
                   style={{ color: 'var(--accent-text)' }}
                 >
                   {project.category}
                 </p>
 
                 <h3
-                  className="mt-2 text-lg font-semibold tracking-tight"
+                  className="mt-0.5 text-base font-semibold tracking-tight"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {project.title}
                 </h3>
 
                 <p
-                  className="mt-2 text-sm leading-relaxed"
+                  className="mt-1 text-xs leading-snug"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {project.problem}
                 </p>
 
                 <p
-                  className="mt-3 rounded-lg border px-3 py-2 text-xs leading-relaxed"
+                  className="mt-2 rounded-lg border px-2.5 py-1.5 text-[11px] leading-snug"
                   style={{
                     backgroundColor: 'var(--bg-subtle)',
                     borderColor: 'var(--border-subtle)',
@@ -385,11 +412,11 @@ export default function ProjectsSection() {
                   {project.role}
                 </p>
 
-                <div className="mt-4 flex flex-wrap gap-1.5">
+                <div className="mb-3 mt-2.5 flex flex-wrap gap-1">
                   {project.tech.map((item) => (
                     <span
                       key={item}
-                      className="font-mono-code rounded-full border px-2.5 py-0.5 text-xs font-medium"
+                      className="font-mono-code rounded-full border px-2 py-0.5 text-[10px] font-medium"
                       style={{
                         backgroundColor: 'var(--bg-subtle)',
                         borderColor: 'var(--border-subtle)',
@@ -402,7 +429,7 @@ export default function ProjectsSection() {
                 </div>
 
                 <div
-                  className="mt-auto flex flex-wrap items-center gap-4 border-t pt-4 text-sm font-medium"
+                  className="mt-auto flex flex-wrap items-center gap-4 border-t pt-2.5 text-xs font-medium"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   {project.liveUrl && (

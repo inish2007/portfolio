@@ -179,7 +179,7 @@ export default function Navbar({
 
           <a
             href={PROFILE.resumeUrl}
-            download
+            download={PROFILE.resumeDownloadName}
             className="nav-btn resume-btn btn-secondary hidden !py-1.5 !px-3 !text-xs sm:inline-flex"
           >
             <FileText size={14} />
@@ -244,7 +244,7 @@ export default function Navbar({
             })}
             <a
               href={PROFILE.resumeUrl}
-              download
+              download={PROFILE.resumeDownloadName}
               onClick={() => setMenuOpen(false)}
               className="btn-primary mt-2 w-full justify-center"
             >

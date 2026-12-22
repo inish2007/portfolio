@@ -200,11 +200,9 @@ export default function AchievementsSection() {
             return (
               <div
                 key={item.id}
+                id={`achievement-${item.id}`}
                 onMouseMove={handleSpotlightMove}
-                className={`surface-card surface-card-interactive spotlight-card flex flex-col p-6 ${
-                  item.featured ? '!border-t-2' : ''
-                }`}
-                style={item.featured ? { borderTopColor: '#3b82f6' } : undefined}
+                className="surface-card surface-card-interactive spotlight-card scroll-mt-20 flex flex-col p-6"
               >
                 <div
                   className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border"
@@ -232,7 +230,7 @@ export default function AchievementsSection() {
                 </p>
 
                 <div
-                  className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3.5 text-xs"
+                  className="mt-4 flex items-center justify-between gap-2 border-t pt-3.5 text-xs whitespace-nowrap"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   <span
