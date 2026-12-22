@@ -7,17 +7,17 @@ const PROOF_CARDS = [
   {
     title: 'Top 3 of 40',
     subtitle: 'AiMORA Project Expo 2026',
-    href: '#achievements',
+    href: '#achievement-hackathons',
   },
   {
     title: 'Patent application',
     subtitle: 'Published · Co-inventor',
-    href: '#achievements',
+    href: '#achievement-patent',
   },
   {
     title: 'RescueMesh-AI',
     subtitle: 'Offline-first Android app',
-    href: '#projects',
+    href: '#project-rescuemesh-ai',
   },
 ];
 

@@ -306,8 +306,9 @@ export default function ProjectsSection() {
           {PROJECTS.map((project) => (
             <article
               key={project.id}
+              id={`project-${project.id}`}
               onMouseMove={handleSpotlightMove}
-              className="surface-card surface-card-interactive spotlight-card flex h-full flex-col overflow-hidden"
+              className="surface-card surface-card-interactive spotlight-card scroll-mt-20 flex h-full flex-col overflow-hidden"
             >
               {project.slides && project.slides.length > 0 ? (
                 <ProjectSlideshow

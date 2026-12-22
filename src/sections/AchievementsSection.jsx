@@ -200,8 +200,9 @@ export default function AchievementsSection() {
             return (
               <div
                 key={item.id}
+                id={`achievement-${item.id}`}
                 onMouseMove={handleSpotlightMove}
-                className={`surface-card surface-card-interactive spotlight-card flex flex-col p-6 ${
+                className={`surface-card surface-card-interactive spotlight-card scroll-mt-20 flex flex-col p-6 ${
                   item.featured ? '!border-t-2' : ''
                 }`}
                 style={item.featured ? { borderTopColor: '#3b82f6' } : undefined}
