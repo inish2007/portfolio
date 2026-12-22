@@ -83,15 +83,42 @@ export const PROJECTS = [
   {
     id: 'lunalearn',
     title: 'LunaLearn',
-    category: 'EdTech · Full-Stack',
+    category: 'EdTech · Full-Stack AI',
     problem:
-      'AI-powered personal academic navigator that turns university syllabi and quizzes into daily missions and readiness scores.',
-    role: 'Built the full-stack learning dashboard and daily mission flow.',
-    tech: ['React', 'TypeScript', 'AI Workflows', 'Tailwind CSS'],
+      'AI-powered academic readiness dashboard, adaptive study planner, RAG assistant, quizzes, and live interview prep.',
+    role: 'Built the full-stack React/TypeScript frontend (Vercel), Node.js API (Render), and Supabase data layer.',
+    tech: ['TypeScript', 'React', 'Node.js', 'Supabase'],
     githubUrl: 'https://github.com/inish2007/lunalearn',
-    liveUrl: null,
-    image: null, // e.g. '/projects/lunalearn.webp'
-    imageAlt: 'LunaLearn AI academic navigator dashboard',
+    liveUrl: 'https://lunalearn-delta.vercel.app',
+    image: '/projects/lunalearn/interview.jpg',
+    imageAlt: 'LunaLearn AI academic readiness and interview practice platform',
+    slides: [
+      {
+        src: '/projects/lunalearn/interview.jpg',
+        label: 'Interview Practice',
+        alt: 'LunaLearn Interview Practice screen with Gemini Live Voice and Text Chat modes',
+      },
+      {
+        src: '/projects/lunalearn/dashboard.jpg',
+        label: 'Workspace Dashboard',
+        alt: 'LunaLearn Dashboard showing academic workspace, upcoming exams, and study planner',
+      },
+      {
+        src: '/projects/lunalearn/learning.jpg',
+        label: 'My Learning',
+        alt: 'LunaLearn Syllabus Navigator to track subjects, units, and topic mastery',
+      },
+      {
+        src: '/projects/lunalearn/materials.jpg',
+        label: 'My Materials (RAG)',
+        alt: 'LunaLearn Personal Academic Library for uploading PDF notes to the AI assistant',
+      },
+      {
+        src: '/projects/lunalearn/settings.jpg',
+        label: 'Settings',
+        alt: 'LunaLearn Settings screen with study preferences, focus hours, and theme toggle',
+      },
+    ],
   },
 ];
 
