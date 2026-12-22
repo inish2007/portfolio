@@ -37,8 +37,8 @@ export const PROJECTS = [
     title: 'RescueMesh-AI',
     category: 'Top 3 of 40 · AiMORA 2026',
     problem:
-      'Offline-first Android disaster app. Stores messages when a peer disconnects and sends them on reconnect.',
-    role: 'Full-Stack — peer discovery, Nearby Connections & Room SOS storage.',
+      'Offline-first Android disaster app storing & forwarding peer messages.',
+    role: 'Full-Stack — peer discovery, Nearby & Room SOS storage.',
     tech: ['Kotlin', 'Compose', 'Room', 'Nearby'],
     githubUrl: 'https://github.com/inish2007/RescueMesh-AI',
     liveUrl: null,
@@ -73,8 +73,8 @@ export const PROJECTS = [
     title: 'LunaLearn',
     category: 'EdTech · Full-Stack AI',
     problem:
-      'AI academic readiness dashboard with adaptive study planner, RAG assistant, quizzes & live interview prep.',
-    role: 'Backend (3-person build) — auth, readiness engine & 100 passing tests.',
+      'AI readiness dashboard with study planner, RAG assistant & interview prep.',
+    role: 'Backend (3-person build) — auth, readiness engine & 100 tests.',
     tech: ['Node.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     githubUrl: 'https://github.com/inish2007/lunalearn',
     liveUrl: 'https://lunalearn-delta.vercel.app',
@@ -108,8 +108,8 @@ export const PROJECTS = [
     title: 'FORM AI',
     category: 'AI/ML · Computer Vision',
     problem:
-      'In-browser squat biomechanics and injury risk coach powered by MediaPipe Pose Landmarker.',
-    role: 'AI/ML — fine-tuned Nemotron & MediaPipe pipeline on 2,000+ images.',
+      'In-browser squat biomechanics & injury coach via MediaPipe Pose.',
+    role: 'AI/ML — fine-tuned Nemotron & MediaPipe on 2,000+ images.',
     tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
     githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
     liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',

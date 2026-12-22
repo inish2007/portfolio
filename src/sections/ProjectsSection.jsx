@@ -38,7 +38,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
 
   return (
     <div
-      className="group relative aspect-[16/10] w-full overflow-hidden border-b"
+      className="group relative aspect-[16/9] w-full overflow-hidden border-b"
       style={{
         borderColor: 'var(--border-subtle)',
         background: 'radial-gradient(ellipse 90% 80% at 50% 50%, #1e293b 0%, #090d16 100%)',
@@ -327,7 +327,7 @@ export default function ProjectsSection() {
                       )
                     }
                     aria-label={`Inspect ${project.title} screenshot full size`}
-                    className="group relative aspect-[16/10] w-full cursor-zoom-in overflow-hidden border-b"
+                    className="group relative aspect-[16/9] w-full cursor-zoom-in overflow-hidden border-b"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <img
@@ -349,30 +349,30 @@ export default function ProjectsSection() {
                 )
               )}
 
-              <div className="flex flex-1 flex-col p-5">
+              <div className="flex flex-1 flex-col p-4">
                 <p
-                  className="font-mono-code text-xs font-medium"
+                  className="font-mono-code text-[11px] font-medium"
                   style={{ color: 'var(--accent-text)' }}
                 >
                   {project.category}
                 </p>
 
                 <h3
-                  className="mt-1.5 text-lg font-semibold tracking-tight"
+                  className="mt-0.5 text-base font-semibold tracking-tight"
                   style={{ color: 'var(--text-primary)' }}
                 >
                   {project.title}
                 </h3>
 
                 <p
-                  className="mt-1.5 text-sm leading-snug"
+                  className="mt-1 text-xs leading-snug"
                   style={{ color: 'var(--text-secondary)' }}
                 >
                   {project.problem}
                 </p>
 
                 <p
-                  className="mt-2.5 rounded-lg border px-2.5 py-1.5 text-xs leading-snug"
+                  className="mt-2 rounded-lg border px-2.5 py-1.5 text-[11px] leading-snug"
                   style={{
                     backgroundColor: 'var(--bg-subtle)',
                     borderColor: 'var(--border-subtle)',
@@ -385,11 +385,11 @@ export default function ProjectsSection() {
                   {project.role}
                 </p>
 
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="mb-3 mt-2.5 flex flex-wrap gap-1">
                   {project.tech.map((item) => (
                     <span
                       key={item}
-                      className="font-mono-code rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+                      className="font-mono-code rounded-full border px-2 py-0.5 text-[10px] font-medium"
                       style={{
                         backgroundColor: 'var(--bg-subtle)',
                         borderColor: 'var(--border-subtle)',
@@ -402,7 +402,7 @@ export default function ProjectsSection() {
                 </div>
 
                 <div
-                  className="mt-auto flex flex-wrap items-center gap-4 border-t pt-3 text-sm font-medium"
+                  className="mt-auto flex flex-wrap items-center gap-4 border-t pt-2.5 text-xs font-medium"
                   style={{ borderColor: 'var(--border-subtle)' }}
                 >
                   {project.liveUrl && (
