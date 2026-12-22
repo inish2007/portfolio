@@ -12,8 +12,8 @@
   --border-subtle: rgba(148, 163, 184, 0.14);
   --border-strong: rgba(148, 163, 184, 0.28);
   --text-primary: #ffffff;
-  --text-secondary: #ffffff;
-  --text-muted: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   --proof-text: #ffffff;
   /* #2563EB ensures >= 5.2:1 contrast with white text on solid buttons */
   --btn-primary-bg: #2563eb;
@@ -44,8 +44,8 @@
   --border-subtle: #e2e8f0;
   --border-strong: #cbd5e1;
   --text-primary: #000000;
-  --text-secondary: #000000;
-  --text-muted: #1e293b;
+  --text-secondary: #334155;
+  --text-muted: #475569;
   --proof-text: #000000;
   --btn-primary-bg: #2563eb;
   --btn-primary-hover: #1d4ed8;
@@ -233,13 +233,28 @@
   transition: opacity 200ms ease;
 }
 
-.surface-card-interactive:hover::before {
+.surface-card-interactive:hover::before,
+.surface-card-interactive:focus-visible::before {
   opacity: 1;
+}
+
+.surface-card-interactive:hover,
+.surface-card-interactive:focus-visible {
+  background-color: var(--bg-surface-hover);
+}
+
+.surface-card-interactive:active {
+  background-color: var(--bg-subtle);
+  border-color: var(--accent-border);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .surface-card-interactive:hover {
     transform: translateY(-2px);
+  }
+
+  .surface-card-interactive:active {
+    transform: translateY(0);
   }
 }
 
@@ -361,9 +376,15 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 
-.btn-primary:hover {
+.btn-primary:hover,
+.btn-primary:focus-visible {
   background-color: var(--btn-primary-hover);
   border-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active {
+  background-color: #1e40af;
+  border-color: #1e40af;
 }
 
 .btn-primary:disabled {
@@ -389,9 +410,33 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 
-.btn-secondary:hover {
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
   background-color: var(--bg-surface-hover);
   border-color: var(--accent-border);
+}
+
+.btn-secondary:active {
+  background-color: var(--bg-subtle);
+  border-color: var(--accent-border);
+}
+
+.hero-social-link {
+  color: var(--text-secondary);
+  border-radius: 8px;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.hero-social-link:hover,
+.hero-social-link:focus-visible {
+  color: var(--text-primary);
+  background-color: var(--accent-soft);
+}
+
+.hero-social-link:active {
+  color: var(--accent-text);
+  background-color: var(--accent-soft);
+  opacity: 0.85;
 }
 
 /* Subtle tactile squash, origin-aware menu & visible-by-default reveal */

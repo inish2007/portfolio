@@ -1,19 +1,22 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check, Copy, FileText, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
 const PROOF_CARDS = [
   {
-    label: 'Top 3 of 40 · AiMORA 2026',
+    title: 'Top 3 of 40',
+    subtitle: 'AiMORA Project Expo 2026',
     href: '#achievements',
   },
   {
-    label: 'Published patent application · Co-inventor',
+    title: 'Patent application',
+    subtitle: 'Published · Co-inventor',
     href: '#achievements',
   },
   {
-    label: 'Featured project · RescueMesh-AI',
+    title: 'RescueMesh-AI',
+    subtitle: 'Offline-first Android app',
     href: '#projects',
   },
 ];
@@ -40,15 +43,12 @@ export default function HeroSection() {
       {/* Soft blue spotlight (page-wide 24px grid shows through underneath) */}
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div
-        className="container-page relative flex flex-col justify-center py-5 md:py-7"
-        style={{ minHeight: 'min(calc(100svh - 4rem), 780px)' }}
-      >
-        <div className="grid w-full grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+      <div className="container-page relative pt-14 pb-12">
+        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
             <p
-              className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
+              className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
               style={{
                 backgroundColor: 'var(--status-green-bg)',
                 borderColor: 'var(--status-green-border)',
@@ -71,14 +71,14 @@ export default function HeroSection() {
             </h1>
 
             <p
-              className="mt-1.5 text-lg font-semibold tracking-tight sm:text-xl"
+              className="mt-2 text-lg font-semibold tracking-tight sm:text-xl"
               style={{ color: 'var(--accent-text)', lineHeight: 1.3 }}
             >
               {PROFILE.role}
             </p>
 
             <p
-              className="mt-3 max-w-xl text-sm leading-relaxed sm:text-base"
+              className="mt-4 max-w-xl text-sm leading-relaxed sm:text-base"
               style={{ color: 'var(--text-secondary)' }}
             >
               {PROFILE.intro}
@@ -86,35 +86,31 @@ export default function HeroSection() {
 
             {/* Mono tech line under intro */}
             <p
-              className="font-mono-code mt-2.5 text-xs sm:text-[13px]"
-              style={{ color: 'var(--accent-text)' }}
+              className="font-mono-code mt-3 text-xs sm:text-[13px]"
+              style={{ color: 'var(--text-muted)' }}
             >
               Python &middot; TypeScript &middot; React &middot; Node.js &middot; Kotlin &middot; SQL
             </p>
 
             {/* Primary CTAs — single line */}
-            <div className="mt-4 flex flex-wrap items-center gap-3">
-              <a href="#projects" className="btn-primary">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a href="#projects" className="btn-primary min-h-11 sm:min-h-0">
                 View Projects
                 <ArrowRight size={16} />
               </a>
-              <a href={PROFILE.resumeUrl} download className="btn-secondary">
+              <a href={PROFILE.resumeUrl} download className="btn-secondary min-h-11 sm:min-h-0">
                 <FileText size={16} />
                 Download Resume
               </a>
             </div>
 
             {/* Social Strip */}
-            <div
-              className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium"
-              style={{ color: 'var(--text-secondary)' }}
-            >
+            <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
               <a
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:opacity-100"
-                style={{ color: 'var(--text-secondary)' }}
+                className="hero-social-link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 py-1 sm:min-h-0 sm:px-1.5 sm:py-0.5"
               >
                 <GithubIcon size={16} />
                 GitHub
@@ -123,8 +119,7 @@ export default function HeroSection() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:opacity-100"
-                style={{ color: 'var(--text-secondary)' }}
+                className="hero-social-link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 py-1 sm:min-h-0 sm:px-1.5 sm:py-0.5"
               >
                 <LinkedinIcon size={16} />
                 LinkedIn
@@ -132,8 +127,8 @@ export default function HeroSection() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-1 py-0.5 transition-colors"
-                style={{ color: copied ? 'var(--status-green)' : 'var(--text-secondary)' }}
+                className="hero-social-link inline-flex min-h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap px-2 py-1 sm:min-h-0 sm:px-1.5 sm:py-0.5"
+                style={copied ? { color: 'var(--status-green)' } : undefined}
                 aria-label="Copy email address"
               >
                 {copied ? <Check size={15} /> : <Mail size={15} />}
@@ -146,7 +141,7 @@ export default function HeroSection() {
           {/* Right Column (40%) — CSS-framed existing portrait */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div
-              className="surface-card relative w-full max-w-[290px] overflow-hidden p-2.5 sm:max-w-[310px]"
+              className="surface-card relative w-full max-w-[248px] overflow-hidden p-2 sm:max-w-[264px]"
               style={{ background: 'var(--portrait-bg)' }}
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-400/20">
@@ -170,7 +165,7 @@ export default function HeroSection() {
               </div>
 
               <div
-                className="absolute bottom-4 left-4 right-4 rounded-xl border px-3 py-1.5 text-center text-xs font-medium backdrop-blur-md"
+                className="absolute bottom-3 left-3 right-3 rounded-xl border px-3 py-1.5 text-center text-xs font-medium backdrop-blur-md"
                 style={{
                   backgroundColor: 'rgba(17, 24, 39, 0.86)',
                   borderColor: 'rgba(148, 163, 184, 0.28)',
@@ -184,17 +179,23 @@ export default function HeroSection() {
         </div>
 
         {/* Full-width row of 3 compact proof cards below both columns */}
-        <div className="mt-6 grid w-full grid-cols-1 gap-3 md:grid-cols-3">
+        <div className="mt-8 grid w-full grid-cols-1 gap-4 md:grid-cols-3">
           {PROOF_CARDS.map((card) => (
             <a
-              key={card.label}
+              key={card.title}
               href={card.href}
-              className="surface-card surface-card-interactive flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium transition-colors"
-              style={{ color: 'var(--text-primary)' }}
+              className="surface-card surface-card-interactive flex min-h-11 items-center justify-between gap-3 px-4 py-3 transition-colors"
             >
-              <span>{card.label}</span>
-              <ArrowUpRight
-                size={15}
+              <div className="min-w-0">
+                <p className="text-sm font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
+                  {card.title}
+                </p>
+                <p className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>
+                  {card.subtitle}
+                </p>
+              </div>
+              <ArrowDown
+                size={16}
                 className="shrink-0"
                 style={{ color: 'var(--accent-text)' }}
                 aria-hidden="true"

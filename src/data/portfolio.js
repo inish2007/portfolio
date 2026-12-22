@@ -3,7 +3,7 @@ export const PROFILE = {
   role: 'AI/ML & Full-Stack Developer',
   availability: 'Open to Software Engineering Internships',
   intro:
-    'B.Tech CSE (AI & ML) undergraduate with hands-on experience in backend APIs, Android development, automated testing, and ML data pipelines.',
+    'B.Tech CSE (AI & ML), Class of 2029, building backend APIs, Android apps and ML data pipelines.',
   college: 'SRM Institute of Science and Technology, Ramapuram',
   degree: 'B.Tech in Computer Science Engineering (AI & ML)',
   cgpa: '7.8 / 10.0',
@@ -123,7 +123,7 @@ export const PROJECTS = [
 export const SKILL_GROUPS = [
   {
     category: 'Languages & Web Core',
-    items: ['Python', 'C++', 'SQL', 'HTML', 'CSS', 'JavaScript'],
+    items: ['Python', 'TypeScript', 'Kotlin', 'C++', 'SQL', 'HTML', 'CSS', 'JavaScript'],
   },
   {
     category: 'AI / ML & Automation',
@@ -131,7 +131,7 @@ export const SKILL_GROUPS = [
   },
   {
     category: 'Frameworks & Styling',
-    items: ['React', 'Astro', 'Tailwind CSS'],
+    items: ['React', 'Node.js', 'Astro', 'Tailwind CSS'],
   },
   {
     category: 'Tools & Infrastructure',
