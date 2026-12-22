@@ -5,6 +5,7 @@ import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
 const EMAILJS_SERVICE_ID = 'service_wjx788s';
+const EMAILJS_DETOUR_SERVICE_ID = 'service_b8d24jy';
 const EMAILJS_TEMPLATE_ID = 'template_p3ajcmj';
 const EMAILJS_PUBLIC_KEY = 'INfWhLrofE5R-fLTy';
 
@@ -81,22 +82,34 @@ export default function ContactSection() {
     setStatus('sending');
     setErrorMsg('');
 
+    const templateParams = {
+      name,
+      email,
+      message,
+      title: 'Portfolio Contact Message',
+      time: new Date().toLocaleString('en-IN', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }),
+    };
+
     try {
-      await emailjs.send(
-        EMAILJS_SERVICE_ID,
-        EMAILJS_TEMPLATE_ID,
-        {
-          name,
-          email,
-          message,
-          title: 'Portfolio Contact Message',
-          time: new Date().toLocaleString('en-IN', {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-          }),
-        },
-        { publicKey: EMAILJS_PUBLIC_KEY }
-      );
+      try {
+        await emailjs.send(
+          EMAILJS_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          templateParams,
+          { publicKey: EMAILJS_PUBLIC_KEY }
+        );
+      } catch (primaryErr) {
+        console.error('Primary EmailJS error, trying detour service:', primaryErr);
+        await emailjs.send(
+          EMAILJS_DETOUR_SERVICE_ID,
+          EMAILJS_TEMPLATE_ID,
+          templateParams,
+          { publicKey: EMAILJS_PUBLIC_KEY }
+        );
+      }
       setStatus('success');
       setCooldown(COOLDOWN_SECONDS);
       setFormState({ name: '', email: '', message: '', website: '' });
