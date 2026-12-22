@@ -1,7 +1,22 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Copy, FileText, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Copy, FileText, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
+
+const PROOF_CARDS = [
+  {
+    label: 'Top 3 of 40 · AiMORA 2026',
+    href: '#achievements',
+  },
+  {
+    label: 'Published patent application · Co-inventor',
+    href: '#achievements',
+  },
+  {
+    label: 'Featured project · RescueMesh-AI',
+    href: '#projects',
+  },
+];
 
 export default function HeroSection() {
   const [copied, setCopied] = useState(false);
@@ -26,14 +41,14 @@ export default function HeroSection() {
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div
-        className="container-page relative flex items-center py-8 md:py-10"
-        style={{ minHeight: 'min(calc(100svh - 4rem), 720px)' }}
+        className="container-page relative flex flex-col justify-center py-5 md:py-7"
+        style={{ minHeight: 'min(calc(100svh - 4rem), 780px)' }}
       >
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid w-full grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
             <p
-              className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
+              className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
               style={{
                 backgroundColor: 'var(--status-green-bg)',
                 borderColor: 'var(--status-green-border)',
@@ -49,28 +64,36 @@ export default function HeroSection() {
             </p>
 
             <h1
-              className="text-4xl font-bold sm:text-5xl lg:text-[3.35rem]"
+              className="text-4xl font-bold sm:text-5xl lg:text-[3.1rem]"
               style={{ color: 'var(--text-primary)', lineHeight: 1.06 }}
             >
               {PROFILE.name}
             </h1>
 
             <p
-              className="mt-2.5 text-xl font-semibold tracking-tight sm:text-2xl"
+              className="mt-1.5 text-lg font-semibold tracking-tight sm:text-xl"
               style={{ color: 'var(--accent-text)', lineHeight: 1.3 }}
             >
               {PROFILE.role}
             </p>
 
             <p
-              className="mt-4 max-w-xl text-base leading-relaxed"
+              className="mt-3 max-w-xl text-sm leading-relaxed sm:text-base"
               style={{ color: 'var(--text-secondary)' }}
             >
               {PROFILE.intro}
             </p>
 
+            {/* Mono tech line under intro */}
+            <p
+              className="font-mono-code mt-2.5 text-xs sm:text-[13px]"
+              style={{ color: 'var(--accent-text)' }}
+            >
+              Python &middot; TypeScript &middot; React &middot; Node.js &middot; Kotlin &middot; SQL
+            </p>
+
             {/* Primary CTAs — single line */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3">
               <a href="#projects" className="btn-primary">
                 View Projects
                 <ArrowRight size={16} />
@@ -83,7 +106,7 @@ export default function HeroSection() {
 
             {/* Social Strip */}
             <div
-              className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-sm font-medium"
+              className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-medium"
               style={{ color: 'var(--text-secondary)' }}
             >
               <a
@@ -118,27 +141,12 @@ export default function HeroSection() {
                 {!copied && <Copy size={13} className="opacity-60" aria-hidden="true" />}
               </button>
             </div>
-
-            {/* Compact high-signal proof strip */}
-            <p
-              className="font-mono-code mt-5 border-t pt-4 text-sm"
-              style={{
-                borderColor: 'var(--border-subtle)',
-                color: 'var(--proof-text)',
-              }}
-            >
-              Patent app. published &middot;{' '}
-              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                Top 3/40
-              </span>{' '}
-              AiMORA &middot; Secretary, INNOV8
-            </p>
           </div>
 
           {/* Right Column (40%) — CSS-framed existing portrait */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div
-              className="surface-card relative w-full max-w-[340px] overflow-hidden p-3 sm:max-w-[360px]"
+              className="surface-card relative w-full max-w-[290px] overflow-hidden p-2.5 sm:max-w-[310px]"
               style={{ background: 'var(--portrait-bg)' }}
             >
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-400/20">
@@ -162,7 +170,7 @@ export default function HeroSection() {
               </div>
 
               <div
-                className="absolute bottom-5 left-5 right-5 rounded-xl border px-3.5 py-2 text-center text-xs font-medium backdrop-blur-md"
+                className="absolute bottom-4 left-4 right-4 rounded-xl border px-3 py-1.5 text-center text-xs font-medium backdrop-blur-md"
                 style={{
                   backgroundColor: 'rgba(17, 24, 39, 0.86)',
                   borderColor: 'rgba(148, 163, 184, 0.28)',
@@ -173,6 +181,26 @@ export default function HeroSection() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Full-width row of 3 compact proof cards below both columns */}
+        <div className="mt-6 grid w-full grid-cols-1 gap-3 md:grid-cols-3">
+          {PROOF_CARDS.map((card) => (
+            <a
+              key={card.label}
+              href={card.href}
+              className="surface-card surface-card-interactive flex items-center justify-between gap-3 px-4 py-3 text-sm font-medium transition-colors"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              <span>{card.label}</span>
+              <ArrowUpRight
+                size={15}
+                className="shrink-0"
+                style={{ color: 'var(--accent-text)' }}
+                aria-hidden="true"
+              />
+            </a>
+          ))}
         </div>
       </div>
     </section>
