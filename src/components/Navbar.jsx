@@ -77,19 +77,14 @@ export default function Navbar({
         {/* Left: Brand */}
         <a
           href="#hero"
+          aria-label="K Inish Kumar, home"
           onClick={() => {
             if (recruiterView) onToggleRecruiterView();
             setMenuOpen(false);
           }}
           className="flex shrink-0 items-center gap-2.5 justify-self-start whitespace-nowrap"
         >
-          <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tracking-tight text-white"
-            style={{ backgroundColor: '#2563EB' }}
-            aria-hidden="true"
-          >
-            {PROFILE.monogram}
-          </span>
+          <img src="/favicon.svg" alt="" width="32" height="32" />
           <span
             className="text-sm font-semibold tracking-tight"
             style={{ color: 'var(--text-primary)' }}

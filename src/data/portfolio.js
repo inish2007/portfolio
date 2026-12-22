@@ -1,6 +1,5 @@
 export const PROFILE = {
   name: 'K Inish Kumar',
-  monogram: 'IK',
   role: 'AI/ML & Full-Stack Developer',
   availability: 'Open to Software Engineering Internships',
   intro:
