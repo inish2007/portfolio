@@ -7,6 +7,7 @@ export const PROFILE = {
     'B.Tech CSE (AI & ML) student building practical software and intelligent web applications — from machine learning workflows to clean, responsive interfaces.',
   college: 'SRM Institute of Science and Technology, Ramapuram',
   degree: 'B.Tech in Computer Science Engineering (AI & ML)',
+  cgpa: '7.8 / 10.0',
   graduationYear: '2029',
   location: 'Chennai, Tamil Nadu, India',
   email: 'inishk3@gmail.com',
@@ -21,7 +22,7 @@ export const PROFILE = {
     height: 1024,
   },
   about:
-    'I am a B.Tech CSE (AI & ML) student at SRM Institute of Science and Technology, Ramapuram (Class of 2029). I enjoy turning ideas into reliable web applications and practical AI workflows — combining strong fundamentals in Python, C++, and SQL with modern frontend frameworks like React, Astro, and Tailwind CSS. I am actively looking for internship opportunities where I can contribute to real engineering teams and ship meaningful software.',
+    'I am a B.Tech CSE (AI & ML) student at SRM Institute of Science and Technology, Ramapuram (Expected May 2029 · CGPA 7.8/10). Co-inventor on a published Indian patent application (Locatra Extension: XR Digital Twin) and Top 3 finalist out of 40 teams at AiMORA 2026. I focus on backend APIs, Android systems, automated testing, and practical ML data pipelines.',
 };
 
 /*
@@ -34,11 +35,11 @@ export const PROJECTS = [
   {
     id: 'form-ai',
     title: 'FORM AI',
-    category: 'Buildathon · Computer Vision',
+    category: 'AI/ML · Computer Vision',
     problem:
       'Real-time squat biomechanics and injury risk coaching running directly in the browser using MediaPipe Pose Landmarker.',
-    role: 'Built the real-time pose tracking pipeline and React coaching interface.',
-    tech: ['React', 'JavaScript', 'MediaPipe', 'Tailwind CSS'],
+    role: 'Instruction fine-tuned Nemotron on squat coaching datasets and built a Python MediaPipe pipeline processing 2,000+ images into CSVs.',
+    tech: ['Python', 'Nemotron', 'MediaPipe', 'React', 'TypeScript'],
     githubUrl: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
     liveUrl: 'https://inish2007.github.io/buildathon-ai-fitness-spotter/',
     image: '/projects/form-ai.jpg',
@@ -47,11 +48,11 @@ export const PROJECTS = [
   {
     id: 'rescuemesh-ai',
     title: 'RescueMesh-AI',
-    category: 'Systems · Android',
+    category: 'Top 3 of 40 · AiMORA 2026',
     problem:
-      'Offline-first collaborative disaster-response Android app with peer-to-peer Nearby mesh sync and safety-first routing.',
-    role: 'Designed the offline-first architecture and P2P mesh sync workflow.',
-    tech: ['Kotlin', 'Android', 'Offline-First', 'P2P Mesh'],
+      'Offline-first collaborative disaster-response Android app for phone-to-phone communication without cellular networks.',
+    role: 'Full-Stack Developer — peer discovery, multi-hop routing with Dijkstra\'s algorithm (Google Nearby Connections), and Room SOS persistence.',
+    tech: ['Kotlin', 'Compose', 'Room', 'Nearby'],
     githubUrl: 'https://github.com/inish2007/RescueMesh-AI',
     liveUrl: null,
     image: '/projects/rescuemesh/home.jpg',
@@ -86,8 +87,8 @@ export const PROJECTS = [
     category: 'EdTech · Full-Stack AI',
     problem:
       'AI-powered academic readiness dashboard, adaptive study planner, RAG assistant, quizzes, and live interview prep.',
-    role: 'Built the full-stack React/TypeScript frontend (Vercel), Node.js API (Render), and Supabase data layer.',
-    tech: ['TypeScript', 'React', 'Node.js', 'Supabase'],
+    role: 'Backend Developer (Team of 3) — auth, CRUD APIs, deterministic readiness/risk engine, planner-context API, and 100 passing test assertions.',
+    tech: ['Node.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
     githubUrl: 'https://github.com/inish2007/lunalearn',
     liveUrl: 'https://lunalearn-delta.vercel.app',
     image: '/projects/lunalearn/interview.jpg',
@@ -149,34 +150,34 @@ export const SKILL_GROUPS = [
  */
 export const ACHIEVEMENTS = [
   {
+    id: 'patent',
+    icon: 'award',
+    title: 'Patent & Research',
+    summary:
+      'Co-inventor on published Indian patent IN202641142647 A1 (Locatra Extension: XR Digital Twin); research paper under review.',
+    meta: 'Dec 2026 · Published',
+    link: null,
+    linkLabel: null,
+  },
+  {
     id: 'hackathons',
     icon: 'trophy',
-    title: 'Hackathons',
+    title: 'Hackathons & Expos',
     summary:
-      'Participated in SIH 2025 (Internal), INNOHACK 2.0 (VIT Vellore), SIGNAL SHIFT 2K26 & HACKXPRESS 1.0 (SIMATS).',
-    meta: '4 Hackathons',
+      'Top 3 of 40 at AiMORA 2026 (RescueMesh AI). Also competed in SIH 2025, INNOHACK 2.0, SIGNAL SHIFT 2K26 & HACKXPRESS 1.0.',
+    meta: 'Top 3 · AiMORA',
     link: '#certificate-album',
     linkLabel: 'View certs',
   },
   {
-    id: 'expos',
+    id: 'leadership',
     icon: 'presentation',
-    title: 'Project Expos & Sprints',
+    title: 'Leadership',
     summary:
-      'Showcased work at AiMORA Project Expo 2026 (SRM IST Ramapuram) and built FORM AI for a buildathon.',
-    meta: 'SRM · IEEE CIS',
-    link: 'https://github.com/inish2007/buildathon-ai-fitness-spotter',
-    linkLabel: 'FORM AI',
-  },
-  {
-    id: 'certifications',
-    icon: 'award',
-    title: 'Certifications',
-    summary:
-      'Completed IBM SkillsBuild "Getting Started with Artificial Intelligence" credential.',
-    meta: 'IBM SkillsBuild',
-    link: '#certificate-album',
-    linkLabel: 'View badge',
+      'Secretary, INNOV8 Club — SRM IST Ramapuram (Nov 2026 – Present), leading technical operations and hackathon initiatives.',
+    meta: 'INNOV8 Club',
+    link: null,
+    linkLabel: null,
   },
   {
     id: 'freelancing',
