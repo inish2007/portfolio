@@ -43,7 +43,7 @@ export default function HeroSection() {
       {/* Soft blue spotlight (page-wide 24px grid shows through underneath) */}
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-page relative pt-10 pb-8">
+      <div className="container-page relative flex min-h-[calc(100svh-4rem)] flex-col justify-center pt-10 pb-8">
         <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
