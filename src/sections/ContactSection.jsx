@@ -100,10 +100,36 @@ export default function ContactSection() {
       setStatus('success');
       setCooldown(COOLDOWN_SECONDS);
       setFormState({ name: '', email: '', message: '', website: '' });
-    } catch (error) {
-      console.error('EmailJS error:', error);
-      setErrorMsg(`Message couldn't be sent right now—please email me directly at ${PROFILE.email}.`);
-      setStatus('error');
+    } catch (emailJsError) {
+      console.error('EmailJS error, trying FormSubmit fallback:', emailJsError);
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `Portfolio message from ${name}`,
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || (data.success !== true && data.success !== 'true')) {
+          throw new Error('FormSubmit relay unavailable', { cause: emailJsError });
+        }
+        setStatus('success');
+        setCooldown(COOLDOWN_SECONDS);
+        setFormState({ name: '', email: '', message: '', website: '' });
+      } catch (fallbackError) {
+        console.error('Fallback relay error:', fallbackError);
+        setErrorMsg(`Message couldn't be sent right now—please email me directly at ${PROFILE.email}.`);
+        setStatus('error');
+      }
     }
   };
 
@@ -297,9 +323,22 @@ export default function ContactSection() {
                   {status === 'error' && errorMsg && (
                     <div
                       role="alert"
-                      className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+                      className="rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm"
+                      style={{ color: 'var(--text-primary)' }}
                     >
-                      {errorMsg}
+                      <p>{errorMsg}</p>
+                      {formState.message.trim().length >= 10 && (
+                        <a
+                          href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
+                            `Portfolio message from ${formState.name.trim() || 'Visitor'}`
+                          )}&body=${encodeURIComponent(formState.message.trim())}`}
+                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium underline"
+                          style={{ color: 'var(--accent-text)' }}
+                        >
+                          Open in Email App
+                          <ArrowUpRight size={13} />
+                        </a>
+                      )}
                     </div>
                   )}
 
