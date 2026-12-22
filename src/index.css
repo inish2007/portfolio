@@ -133,6 +133,42 @@
   background-size: 24px 24px;
 }
 
+/* ===== GRID SPOTLIGHT HOVER ===== */
+.grid-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 384px;
+  height: 384px;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  -webkit-mask-image: radial-gradient(closest-side, #000, transparent);
+  mask-image: radial-gradient(closest-side, #000, transparent);
+}
+
+.grid-lens__lines {
+  position: absolute;
+  inset: -24px;
+  --line: rgba(96, 165, 250, 0.35);
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+[data-theme="light"] .grid-lens__lines {
+  --line: rgba(37, 99, 235, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .grid-lens {
+    display: none;
+  }
+}
+
 .bg-hero-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -399,7 +435,8 @@
     color: #0f172a !important;
   }
 
-  .no-print {
+  .no-print,
+  .grid-lens {
     display: none !important;
   }
 
