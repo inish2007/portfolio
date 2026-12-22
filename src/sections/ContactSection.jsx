@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Send } 
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
-const EMAILJS_SERVICE_ID = 'service_vw9ui3s';
+const EMAILJS_SERVICE_ID = 'service_wjx788s';
 const EMAILJS_TEMPLATE_ID = 'template_p3ajcmj';
 const EMAILJS_PUBLIC_KEY = 'INfWhLrofE5R-fLTy';
 
