@@ -178,7 +178,7 @@ export default function IntroReelSection() {
       aria-label="Motion Graphics Intro Reel"
       className="no-print border-b py-12 md:py-16"
       style={{
-        backgroundColor: 'var(--bg-subtle)',
+        backgroundColor: 'var(--bg-subtle-tint)',
         borderColor: 'var(--border-subtle)',
       }}
     >

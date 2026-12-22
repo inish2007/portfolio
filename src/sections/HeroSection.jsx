@@ -22,8 +22,7 @@ export default function HeroSection() {
       className="relative overflow-hidden border-b"
       style={{ borderColor: 'var(--border-subtle)' }}
     >
-      {/* Eased masked grid + soft blue spotlight */}
-      <div className="bg-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      {/* Soft blue spotlight (page-wide 24px grid shows through underneath) */}
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="container-page relative flex min-h-[calc(100svh-4rem)] items-center py-10 md:py-12">

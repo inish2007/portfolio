@@ -7,7 +7,7 @@ export default function AboutSection() {
       id="about"
       className="section-block border-b"
       style={{
-        backgroundColor: 'var(--bg-subtle)',
+        backgroundColor: 'var(--bg-subtle-tint)',
         borderColor: 'var(--border-subtle)',
       }}
     >

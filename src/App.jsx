@@ -148,7 +148,7 @@ export default function App() {
 
   return (
     <div
-      className="min-h-[100svh]"
+      className={`min-h-[100svh] ${recruiterView ? '' : 'bg-page-grid'}`}
       style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
     >
       <Navbar
@@ -178,7 +178,7 @@ export default function App() {
       <footer
         className="no-print border-t py-8"
         style={{
-          backgroundColor: 'var(--bg-subtle)',
+          backgroundColor: 'var(--bg-subtle-tint)',
           borderColor: 'var(--border-subtle)',
         }}
       >

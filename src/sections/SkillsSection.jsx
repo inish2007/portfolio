@@ -15,7 +15,7 @@ export default function SkillsSection() {
       id="skills"
       className="section-block border-b"
       style={{
-        backgroundColor: 'var(--bg-subtle)',
+        backgroundColor: 'var(--bg-subtle-tint)',
         borderColor: 'var(--border-subtle)',
       }}
     >
