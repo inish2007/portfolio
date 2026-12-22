@@ -141,7 +141,7 @@ export default function HeroSection() {
               className="surface-card relative w-full max-w-[340px] overflow-hidden p-3 sm:max-w-[360px]"
               style={{ background: 'var(--portrait-bg)' }}
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-slate-400/20">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl border border-slate-400/20">
                 <img
                   src={PROFILE.portrait.src}
                   alt={PROFILE.portrait.alt}
@@ -149,7 +149,7 @@ export default function HeroSection() {
                   height={PROFILE.portrait.height}
                   loading="eager"
                   decoding="async"
-                  className="h-full w-full origin-bottom scale-[1.10] object-cover object-top"
+                  className="h-full w-full object-cover object-[50%_10%]"
                 />
                 <div
                   className="pointer-events-none absolute inset-0"

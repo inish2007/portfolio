@@ -185,17 +185,11 @@ export default function IntroReelSection() {
       <div className="container-page">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p
-              className="font-mono-code text-xs font-medium uppercase tracking-wider"
-              style={{ color: 'var(--accent-text)' }}
-            >
-              Intro Reel · 10s
-            </p>
             <h2
-              className="mt-1.5 text-2xl font-bold"
+              className="text-2xl font-bold"
               style={{ color: 'var(--text-primary)' }}
             >
-              Quick Visual Snapshot
+              Visual Snapshot
             </h2>
             <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
               Muted by default &middot; tap sound to listen, fades out when you scroll past.

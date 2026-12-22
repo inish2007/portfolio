@@ -162,7 +162,7 @@ export default function App() {
         onToggleRecruiterView={handleToggleRecruiterView}
       />
 
-      <main className="relative z-10">
+      <main>
         {recruiterView ? (
           <RecruiterView />
         ) : (
@@ -179,7 +179,7 @@ export default function App() {
       </main>
 
       <footer
-        className="no-print relative z-10 border-t py-8"
+        className="no-print border-t py-8"
         style={{
           backgroundColor: 'var(--bg-subtle-tint)',
           borderColor: 'var(--border-subtle)',
