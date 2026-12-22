@@ -16,7 +16,7 @@ function StaticThreePanel() {
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
       {[
         { title: '1. Connected', desc: 'Report shared directly from Phone A to Phone B.', badge: 'Online', color: '#10b981' },
-        { title: '2. Queued', desc: 'Phone B disconnects. New report waits safely on Phone A.', badge: 'Saved locally', color: '#f59e0b' },
+        { title: '2. Queued', desc: 'Phone B disconnects. New report waits safely on Phone A.', badge: 'Saved locally', color: 'var(--mesh-amber)' },
         { title: '3. Delivered', desc: 'Phone B reconnects. Queued report delivers with confirmation.', badge: 'Sent', color: '#10b981' },
       ].map((panel) => (
         <div
@@ -29,7 +29,10 @@ function StaticThreePanel() {
         >
           <span
             className="font-mono-code inline-block rounded-full border px-2 py-0.5 text-[11px] font-medium"
-            style={{ color: panel.color, borderColor: `${panel.color}55` }}
+            style={{
+              color: panel.color,
+              borderColor: `color-mix(in srgb, ${panel.color} 35%, transparent)`,
+            }}
           >
             {panel.badge}
           </span>
@@ -140,7 +143,7 @@ export default function MeshDemo() {
           <button
             type="button"
             onClick={runSequence}
-            className="btn-secondary !py-1.5 !px-3 !text-xs"
+            className="btn-secondary min-h-11 !py-1.5 !px-3 !text-xs md:min-h-0"
             aria-label="Replay store-and-forward illustration"
           >
             <RotateCcw size={13} />
@@ -230,8 +233,8 @@ export default function MeshDemo() {
                   transition: 'all 350ms ease',
                 }}
               >
-                <rect x="10" y="58" width="48" height="32" rx="6" fill="rgba(245, 158, 11, 0.16)" stroke="#f59e0b" strokeWidth="1.2" />
-                <text x="34" y="73" textAnchor="middle" fill="#f59e0b" fontSize="8.5" fontWeight="600">
+                <rect x="10" y="58" width="48" height="32" rx="6" fill="rgba(245, 158, 11, 0.16)" stroke="var(--mesh-amber)" strokeWidth="1.2" />
+                <text x="34" y="73" textAnchor="middle" fill="var(--mesh-amber)" fontSize="8.5" fontWeight="600">
                   QUEUED
                 </text>
                 <text x="34" y="84" textAnchor="middle" fill="var(--text-secondary)" fontSize="7.5">

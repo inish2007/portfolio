@@ -24,6 +24,7 @@
   --status-green: #10b981;
   --status-green-bg: rgba(16, 185, 129, 0.12);
   --status-green-border: rgba(16, 185, 129, 0.35);
+  --mesh-amber: #f59e0b;
   --grid-line: rgba(255, 255, 255, 0.038);
   --card-highlight: rgba(255, 255, 255, 0.07);
   --spotlight-color: rgba(37, 99, 235, 0.14);
@@ -59,6 +60,7 @@
   --status-green: #047857;
   --status-green-bg: #ecfdf5;
   --status-green-border: #a7f3d0;
+  --mesh-amber: #b45309;
   --grid-line: rgba(15, 23, 42, 0.042);
   --card-highlight: rgba(255, 255, 255, 0.9);
   --spotlight-color: rgba(37, 99, 235, 0.08);
@@ -241,12 +243,10 @@
   transition: opacity 200ms ease;
 }
 
-.surface-card-interactive:hover::before,
 .surface-card-interactive:focus-visible::before {
   opacity: 1;
 }
 
-.surface-card-interactive:hover,
 .surface-card-interactive:focus-visible {
   background-color: var(--bg-surface-hover);
 }
@@ -256,13 +256,25 @@
   border-color: var(--accent-border);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .surface-card-interactive:hover {
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .surface-card-interactive:hover::before {
+    opacity: 1;
   }
 
+  .surface-card-interactive:hover {
+    background-color: var(--bg-surface-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .surface-card-interactive:active {
     transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .surface-card-interactive:hover {
+    transform: translateY(-2px);
   }
 }
 
@@ -342,7 +354,9 @@
   .nav-btn svg {
     transition: transform 250ms ease;
   }
+}
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .theme-btn:hover svg {
     transform: rotate(45deg);
   }
@@ -384,10 +398,16 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 
-.btn-primary:hover,
 .btn-primary:focus-visible {
   background-color: var(--btn-primary-hover);
   border-color: var(--btn-primary-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--btn-primary-hover);
+    border-color: var(--btn-primary-hover);
+  }
 }
 
 .btn-primary:active {
@@ -418,10 +438,16 @@
   transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
 }
 
-.btn-secondary:hover,
 .btn-secondary:focus-visible {
   background-color: var(--bg-surface-hover);
   border-color: var(--accent-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary:hover {
+    background-color: var(--bg-surface-hover);
+    border-color: var(--accent-border);
+  }
 }
 
 .btn-secondary:active {
@@ -435,10 +461,16 @@
   transition: color 150ms ease, background-color 150ms ease;
 }
 
-.hero-social-link:hover,
 .hero-social-link:focus-visible {
   color: var(--text-primary);
   background-color: var(--accent-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-social-link:hover {
+    color: var(--text-primary);
+    background-color: var(--accent-soft);
+  }
 }
 
 .hero-social-link:active {
@@ -494,9 +526,15 @@
   border: 1px solid var(--border-strong);
   background-color: var(--bg-subtle);
   padding: 0.65rem 0.875rem;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   color: var(--text-primary);
   transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+@media (min-width: 768px) {
+  .field-input {
+    font-size: 0.9375rem;
+  }
 }
 
 .field-input::placeholder {

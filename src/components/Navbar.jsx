@@ -23,6 +23,7 @@ export default function Navbar({
   const [hoveredId, setHoveredId] = useState(null);
   const [pillStyle, setPillStyle] = useState({ x: 0, width: 0, opacity: 0 });
 
+  const headerRef = useRef(null);
   const navListRef = useRef(null);
   const linkRefs = useRef({});
 
@@ -71,9 +72,33 @@ export default function Navbar({
     return () => window.removeEventListener('scroll', onScroll);
   }, [recruiterView]);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+
+    const onPointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className={`no-print nav ${isScrolled ? 'is-scrolled' : ''}`}>
-      <div className="container-page flex h-16 items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+    <header ref={headerRef} className={`no-print nav ${isScrolled ? 'is-scrolled' : ''}`}>
+      <div className="container-page flex h-14 items-center justify-between gap-2 md:h-16 md:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {/* Left: Brand */}
         <a
           href="#hero"
@@ -86,7 +111,7 @@ export default function Navbar({
         >
           <img src="/favicon.svg" alt="" width="32" height="32" />
           <span
-            className="text-sm font-semibold tracking-tight"
+            className="hidden text-sm font-semibold tracking-tight sm:inline"
             style={{ color: 'var(--text-primary)' }}
           >
             {PROFILE.name}
@@ -146,7 +171,7 @@ export default function Navbar({
             type="button"
             onClick={onToggleRecruiterView}
             aria-pressed={recruiterView}
-            className="toggle-squash inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors"
+            className="toggle-squash inline-flex min-h-11 items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors md:min-h-0 md:px-3"
             style={{
               backgroundColor: recruiterView ? 'var(--status-green-bg)' : 'var(--bg-surface)',
               borderColor: recruiterView ? 'var(--status-green-border)' : 'var(--border-strong)',
@@ -167,7 +192,7 @@ export default function Navbar({
             onClick={(event) => onToggleTheme(event)}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             aria-pressed={theme === 'light'}
-            className="nav-btn theme-btn toggle-squash inline-flex h-8 w-8 items-center justify-center rounded-lg border transition-colors"
+            className="nav-btn theme-btn toggle-squash inline-flex h-11 w-11 items-center justify-center rounded-lg border transition-colors md:h-8 md:w-8"
             style={{
               backgroundColor: 'var(--bg-surface)',
               borderColor: 'var(--border-strong)',
@@ -180,7 +205,7 @@ export default function Navbar({
           <a
             href={PROFILE.resumeUrl}
             download={PROFILE.resumeDownloadName}
-            className="nav-btn resume-btn btn-secondary hidden !py-1.5 !px-3 !text-xs sm:inline-flex"
+            className="nav-btn resume-btn btn-secondary !hidden !py-1.5 !px-3 !text-xs sm:!inline-flex"
           >
             <FileText size={14} />
             Resume PDF
@@ -192,7 +217,7 @@ export default function Navbar({
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={menuOpen}
-              className="toggle-squash inline-flex h-8 w-8 items-center justify-center rounded-lg border lg:hidden"
+              className="toggle-squash inline-flex h-11 w-11 items-center justify-center rounded-lg border md:h-8 md:w-8 lg:hidden"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-strong)',
@@ -218,7 +243,7 @@ export default function Navbar({
       {!recruiterView && menuOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="menu-origin border-t px-5 py-4 lg:hidden"
+          className="menu-origin max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-t px-5 py-4 lg:hidden"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-subtle)',
@@ -232,7 +257,7 @@ export default function Navbar({
                   key={item.id}
                   href={`#${item.id}`}
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap"
+                  className="flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap md:min-h-0"
                   style={{
                     color: isActive ? 'var(--accent-text)' : 'var(--text-primary)',
                     backgroundColor: isActive ? 'var(--accent-soft)' : 'transparent',
@@ -246,7 +271,7 @@ export default function Navbar({
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeDownloadName}
               onClick={() => setMenuOpen(false)}
-              className="btn-primary mt-2 w-full justify-center"
+              className="btn-primary mt-2 min-h-11 w-full justify-center md:min-h-0"
             >
               <FileText size={15} />
               Download Resume

@@ -36,7 +36,7 @@ export default function RecruiterView() {
             <a
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeDownloadName}
-              className="btn-primary !py-2 !px-3.5 !text-xs"
+              className="btn-primary min-h-11 !py-2 !px-3.5 !text-xs md:min-h-0"
             >
               <FileText size={14} />
               Resume PDF
@@ -44,7 +44,7 @@ export default function RecruiterView() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="btn-secondary !py-2 !px-3.5 !text-xs"
+              className="btn-secondary min-h-11 !py-2 !px-3.5 !text-xs md:min-h-0"
             >
               <Printer size={14} />
               Print
@@ -59,7 +59,7 @@ export default function RecruiterView() {
         >
           <a
             href={`mailto:${PROFILE.email}`}
-            className="inline-flex items-center gap-1.5"
+            className="inline-flex min-h-11 items-center gap-1.5 md:min-h-0"
             style={{ color: 'var(--text-primary)' }}
           >
             <Mail size={14} />
@@ -69,7 +69,7 @@ export default function RecruiterView() {
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5"
+            className="inline-flex min-h-11 items-center gap-1.5 md:min-h-0"
             style={{ color: 'var(--accent-text)' }}
           >
             <GithubIcon size={14} />
@@ -79,7 +79,7 @@ export default function RecruiterView() {
             href={PROFILE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5"
+            className="inline-flex min-h-11 items-center gap-1.5 md:min-h-0"
             style={{ color: 'var(--accent-text)' }}
           >
             <LinkedinIcon size={14} />
@@ -108,7 +108,7 @@ export default function RecruiterView() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5"
+                        className="inline-flex min-h-11 items-center gap-0.5 md:min-h-0"
                         style={{ color: 'var(--accent-text)' }}
                       >
                         Live Demo <ArrowUpRight size={12} />
@@ -118,7 +118,7 @@ export default function RecruiterView() {
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-0.5"
+                      className="inline-flex min-h-11 items-center gap-0.5 md:min-h-0"
                       style={{ color: 'var(--text-secondary)' }}
                     >
                       GitHub <ArrowUpRight size={12} />

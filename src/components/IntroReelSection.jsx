@@ -152,7 +152,7 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
           onClick={toggleMute}
           aria-label={muted ? 'Unmute intro reel' : 'Mute intro reel'}
           aria-pressed={!muted}
-          className="toggle-squash inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+          className="toggle-squash inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600 md:h-9 md:w-9"
         >
           {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
         </button>
@@ -161,7 +161,7 @@ function ReelPlayer({ src, poster, aspectClass, label }) {
           type="button"
           onClick={togglePlay}
           aria-label={playing ? 'Pause intro reel' : 'Play intro reel'}
-          className="toggle-squash inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+          className="toggle-squash inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600 md:h-9 md:w-9"
         >
           {playing ? <Pause size={15} /> : <Play size={15} className="translate-x-[1px]" />}
         </button>

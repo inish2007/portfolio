@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Play, X } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import { GithubIcon } from '../components/SocialIcons';
@@ -23,26 +23,55 @@ function withViewTransition(callback) {
 
 function ProjectSlideshow({ slides, title, onZoom }) {
   const [index, setIndex] = useState(0);
+  const touchStartRef = useRef(null);
+  const didSwipeRef = useRef(false);
   const total = slides.length;
   const current = slides[index];
 
   const prev = (event) => {
-    event.stopPropagation();
+    event?.stopPropagation();
     setIndex((i) => (i - 1 + total) % total);
   };
 
   const next = (event) => {
-    event.stopPropagation();
+    event?.stopPropagation();
     setIndex((i) => (i + 1) % total);
+  };
+
+  const handleTouchStart = (event) => {
+    if (event.touches.length !== 1) return;
+    didSwipeRef.current = false;
+    touchStartRef.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (event) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || event.changedTouches.length === 0) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      didSwipeRef.current = true;
+      if (dx < 0) {
+        setIndex((i) => (i + 1) % total);
+      } else {
+        setIndex((i) => (i - 1 + total) % total);
+      }
+    }
   };
 
   return (
     <div
-      className="group relative aspect-[16/9] w-full overflow-hidden border-b"
+      className="group relative aspect-[16/9] w-full touch-pan-y overflow-hidden border-b"
       style={{
         borderColor: 'var(--border-subtle)',
         background: 'radial-gradient(ellipse 90% 80% at 50% 50%, #1e293b 0%, #090d16 100%)',
       }}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
       role="region"
       aria-roledescription="carousel"
       aria-label={`${title} screenshots`}
@@ -50,7 +79,13 @@ function ProjectSlideshow({ slides, title, onZoom }) {
       <div className="flex h-full w-full items-center justify-center p-2.5">
         <button
           type="button"
-          onClick={() => onZoom(slides, index, title)}
+          onClick={() => {
+            if (didSwipeRef.current) {
+              didSwipeRef.current = false;
+              return;
+            }
+            onZoom(slides, index, title);
+          }}
           aria-label={`Inspect ${current.label} full size`}
           className="flex h-full w-full cursor-zoom-in items-center justify-center"
         >
@@ -59,6 +94,8 @@ function ProjectSlideshow({ slides, title, onZoom }) {
             alt={current.alt}
             loading="lazy"
             decoding="async"
+            width={640}
+            height={360}
             className="h-full max-h-full w-auto max-w-full rounded-lg border border-slate-500/30 object-contain shadow-lg transition-transform duration-200 group-hover:scale-[1.015]"
           />
         </button>
@@ -78,7 +115,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
 
       {/* Zoom hint icon */}
       <span
-        className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100"
+        className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-80 backdrop-blur-sm transition-opacity md:opacity-0 md:group-hover:opacity-100"
         aria-hidden="true"
       >
         <Maximize2 size={13} />
@@ -89,7 +126,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
         type="button"
         onClick={prev}
         aria-label={`Previous ${title} screenshot`}
-        className="absolute left-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+        className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600 md:h-7 md:w-7"
       >
         <ChevronLeft size={16} />
       </button>
@@ -97,13 +134,13 @@ function ProjectSlideshow({ slides, title, onZoom }) {
         type="button"
         onClick={next}
         aria-label={`Next ${title} screenshot`}
-        className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600"
+        className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600 md:h-7 md:w-7"
       >
         <ChevronRight size={16} />
       </button>
 
       {/* Dots */}
-      <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-slate-950/65 px-2 py-1 backdrop-blur-sm">
+      <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full bg-slate-950/65 px-2 py-0.5 backdrop-blur-sm md:gap-1.5 md:py-1">
         {slides.map((slide, idx) => (
           <button
             key={slide.src}
@@ -114,12 +151,16 @@ function ProjectSlideshow({ slides, title, onZoom }) {
             }}
             aria-label={`Show ${slide.label}`}
             aria-current={idx === index ? 'true' : undefined}
-            className="h-1.5 rounded-full transition-all"
-            style={{
-              width: idx === index ? '14px' : '6px',
-              backgroundColor: idx === index ? '#3b82f6' : 'rgba(248, 250, 252, 0.45)',
-            }}
-          />
+            className="flex items-center justify-center p-2 md:p-0"
+          >
+            <span
+              className="block h-1.5 rounded-full transition-all"
+              style={{
+                width: idx === index ? '14px' : '6px',
+                backgroundColor: idx === index ? '#3b82f6' : 'rgba(248, 250, 252, 0.45)',
+              }}
+            />
+          </button>
         ))}
       </div>
     </div>
@@ -130,8 +171,12 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
   const { slides, index, title } = data;
   const current = slides[index];
   const canNavigate = slides.length > 1;
+  const touchStartRef = useRef(null);
 
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
       if (canNavigate && event.key === 'ArrowLeft') {
@@ -142,8 +187,34 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
       }
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [canNavigate, index, slides.length, onClose, onChangeIndex]);
+
+  const handleTouchStart = (event) => {
+    if (!canNavigate || event.touches.length !== 1) return;
+    touchStartRef.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = (event) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!canNavigate || !start || event.changedTouches.length === 0) return;
+    const dx = event.changedTouches[0].clientX - start.x;
+    const dy = event.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      if (dx < 0) {
+        onChangeIndex((index + 1) % slides.length);
+      } else {
+        onChangeIndex((index - 1 + slides.length) % slides.length);
+      }
+    }
+  };
 
   return (
     <div
@@ -169,18 +240,22 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
             type="button"
             onClick={onClose}
             aria-label="Close screenshot viewer"
-            className="rounded-lg p-1"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg p-1 md:h-auto md:w-auto"
             style={{ color: 'var(--text-secondary)' }}
           >
             <X size={20} />
           </button>
         </div>
 
-        <div className="relative flex items-center justify-center bg-slate-950 p-3 sm:p-5">
+        <div
+          className="relative flex touch-pan-y items-center justify-center bg-slate-950 p-3 sm:p-5"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
           <img
             src={current.src}
             alt={current.alt}
-            className="max-h-[75svh] w-auto max-w-full rounded-lg object-contain"
+            className="max-h-[75dvh] w-auto max-w-full rounded-lg object-contain md:max-h-[75svh]"
           />
 
           {canNavigate && (
@@ -189,7 +264,7 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
                 type="button"
                 onClick={() => onChangeIndex((index - 1 + slides.length) % slides.length)}
                 aria-label="Previous screenshot"
-                className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600"
+                className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600 md:h-9 md:w-9"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -197,7 +272,7 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
                 type="button"
                 onClick={() => onChangeIndex((index + 1) % slides.length)}
                 aria-label="Next screenshot"
-                className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600"
+                className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/35 bg-slate-950/80 text-white hover:bg-blue-600 md:h-9 md:w-9"
               >
                 <ChevronRight size={18} />
               </button>
@@ -211,11 +286,17 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
 
 function VideoModal({ project, onClose }) {
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [onClose]);
 
   return (
@@ -245,7 +326,7 @@ function VideoModal({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close demo video"
-            className="rounded-lg p-1"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg p-1 md:h-auto md:w-auto"
             style={{ color: 'var(--text-secondary)' }}
           >
             <X size={20} />
@@ -257,7 +338,7 @@ function VideoModal({ project, onClose }) {
             controls
             autoPlay
             playsInline
-            className="max-h-[75svh] w-full"
+            className="max-h-[75dvh] w-full md:max-h-[75svh]"
           >
             Your browser does not support video playback.
           </video>
@@ -367,7 +448,7 @@ export default function ProjectsSection() {
                     )}
 
                     <span
-                      className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100"
+                      className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-80 backdrop-blur-sm transition-opacity md:opacity-0 md:group-hover:opacity-100"
                       aria-hidden="true"
                     >
                       <Maximize2 size={13} />
@@ -437,7 +518,7 @@ export default function ProjectsSection() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 whitespace-nowrap"
+                      className="inline-flex min-h-11 items-center gap-1 whitespace-nowrap md:min-h-0"
                       style={{ color: 'var(--accent-text)' }}
                     >
                       Live Demo
@@ -448,7 +529,7 @@ export default function ProjectsSection() {
                     <button
                       type="button"
                       onClick={() => setVideoProject(project)}
-                      className="inline-flex items-center gap-1.5 whitespace-nowrap"
+                      className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap md:min-h-0"
                       style={{ color: 'var(--accent-text)' }}
                     >
                       <Play size={14} />
@@ -459,7 +540,7 @@ export default function ProjectsSection() {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap"
+                    className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap md:min-h-0"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     <GithubIcon size={15} />

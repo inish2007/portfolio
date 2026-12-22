@@ -149,7 +149,7 @@ export default function App() {
 
   return (
     <div
-      className={`relative isolate min-h-[100svh] ${recruiterView ? '' : 'bg-page-grid'}`}
+      className={`relative isolate min-h-dvh md:min-h-[100svh] ${recruiterView ? '' : 'bg-page-grid'}`}
       style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
     >
       {!recruiterView && <GridSpotlight />}
@@ -186,16 +186,16 @@ export default function App() {
         }}
       >
         <div className="container-page flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>
+          <p className="text-center text-sm sm:text-left" style={{ color: 'var(--text-secondary)' }}>
             &copy; {new Date().getFullYear()} {PROFILE.name}. Built with React &amp; Tailwind CSS.
           </p>
-          <div className="flex items-center gap-5" style={{ color: 'var(--text-secondary)' }}>
+          <div className="flex items-center gap-2 md:gap-5" style={{ color: 'var(--text-secondary)' }}>
             <a
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="transition-colors hover:opacity-100"
+              className="inline-flex h-11 w-11 items-center justify-center transition-colors hover:opacity-100 md:h-auto md:w-auto"
             >
               <GithubIcon size={18} />
             </a>
@@ -204,14 +204,14 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="transition-colors hover:opacity-100"
+              className="inline-flex h-11 w-11 items-center justify-center transition-colors hover:opacity-100 md:h-auto md:w-auto"
             >
               <LinkedinIcon size={18} />
             </a>
             <a
               href={`mailto:${PROFILE.email}`}
               aria-label="Send email"
-              className="transition-colors hover:opacity-100"
+              className="inline-flex h-11 w-11 items-center justify-center transition-colors hover:opacity-100 md:h-auto md:w-auto"
             >
               <Mail size={18} />
             </a>
@@ -220,7 +220,7 @@ export default function App() {
                 type="button"
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 aria-label="Back to top"
-                className="btn-secondary !py-1.5 !px-3 !text-xs"
+                className="btn-secondary min-h-11 !py-1.5 !px-3 !text-xs md:min-h-0"
               >
                 <ArrowUp size={13} />
                 Top

@@ -201,7 +201,7 @@ export default function ContactSection() {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="btn-secondary !py-1.5 !px-3 !text-xs"
+                className="btn-secondary min-h-11 min-w-11 !py-1.5 !px-3 !text-xs md:min-h-0 md:min-w-0"
                 aria-label="Copy email address"
               >
                 {copied ? <Check size={14} /> : <Copy size={14} />}
@@ -312,7 +312,7 @@ export default function ContactSection() {
                     type="button"
                     onClick={() => setStatus('idle')}
                     disabled={cooldown > 0}
-                    className="btn-secondary mt-6"
+                    className="btn-secondary mt-6 min-h-11 md:min-h-0"
                   >
                     {cooldown > 0 ? `Send another (${cooldown}s)` : 'Send another message'}
                   </button>
@@ -345,7 +345,7 @@ export default function ContactSection() {
                           href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
                             `Portfolio message from ${formState.name.trim() || 'Visitor'}`
                           )}&body=${encodeURIComponent(formState.message.trim())}`}
-                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium underline"
+                          className="mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-medium underline md:min-h-0"
                           style={{ color: 'var(--accent-text)' }}
                         >
                           Open in Email App
@@ -367,6 +367,7 @@ export default function ContactSection() {
                       id="contact-name"
                       name="name"
                       type="text"
+                      autoComplete="name"
                       className="field-input"
                       placeholder="Your name"
                       value={formState.name}
@@ -388,6 +389,8 @@ export default function ContactSection() {
                       id="contact-email"
                       name="email"
                       type="email"
+                      autoComplete="email"
+                      inputMode="email"
                       className="field-input"
                       placeholder="you@example.com"
                       value={formState.email}
@@ -426,7 +429,7 @@ export default function ContactSection() {
                     />
                   </div>
 
-                  <button type="submit" className="btn-primary w-full sm:w-auto" disabled={isDisabled}>
+                  <button type="submit" className="btn-primary min-h-11 w-full sm:w-auto md:min-h-0" disabled={isDisabled}>
                     {isSending ? (
                       <>
                         <Loader2 size={16} className="animate-spin" />

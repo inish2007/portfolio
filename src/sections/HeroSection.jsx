@@ -43,12 +43,12 @@ export default function HeroSection() {
       {/* Soft blue spotlight (page-wide 24px grid shows through underneath) */}
       <div className="bg-hero-spotlight pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="container-page relative flex min-h-[calc(100svh-4rem)] flex-col justify-center pt-10 pb-8">
-        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="container-page relative flex min-h-[calc(100dvh-3.5rem)] flex-col justify-center pt-5 pb-6 md:min-h-[calc(100svh-4rem)] md:pt-10 md:pb-8">
+        <div className="grid w-full grid-cols-1 items-center gap-5 md:gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Column (60%) */}
           <div className="order-2 lg:order-1 lg:col-span-7">
             <p
-              className="mb-4 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium"
+              className="mb-2.5 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium md:mb-4"
               style={{
                 backgroundColor: 'var(--status-green-bg)',
                 borderColor: 'var(--status-green-border)',
@@ -89,11 +89,13 @@ export default function HeroSection() {
               className="font-mono-code mt-3 text-xs sm:text-[13px]"
               style={{ color: 'var(--text-muted)' }}
             >
-              Python &middot; TypeScript &middot; React &middot; Node.js &middot; Kotlin &middot; SQL
+              <span className="whitespace-nowrap">Python &middot; TypeScript &middot; React</span>{' '}
+              <span className="hidden md:inline">&middot; </span>
+              <span className="whitespace-nowrap">Node.js &middot; Kotlin &middot; SQL</span>
             </p>
 
             {/* 3-Tier CTA Hierarchy: Primary + Secondary + Ghost */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3 md:mt-6">
               <a href="#projects" className="btn-primary min-h-11 sm:min-h-0">
                 View Projects
                 <ArrowRight size={16} />
@@ -169,7 +171,7 @@ export default function HeroSection() {
           {/* Right Column (40%) — Single-border backlit portrait frame */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div
-              className="relative aspect-[3/4] w-full max-w-[256px] overflow-hidden rounded-2xl border sm:max-w-[272px]"
+              className="relative aspect-[3/4] w-full max-w-[160px] overflow-hidden rounded-2xl border sm:max-w-[272px]"
               style={{
                 backgroundColor: 'var(--portrait-frame-bg)',
                 borderColor: 'var(--portrait-frame-border)',
@@ -193,6 +195,7 @@ export default function HeroSection() {
                 width={PROFILE.portrait.width}
                 height={PROFILE.portrait.height}
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
                 className="relative z-10 h-full w-full scale-[1.06] object-cover object-top"
               />
