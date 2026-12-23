@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowRight, Award, Check, Copy, FileText, Mail, Play } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowRight, Check, Copy, FileText, Mail, Play } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { GithubIcon, LinkedinIcon } from '../components/SocialIcons';
 
@@ -23,6 +23,60 @@ const PROOF_CARDS = [
 
 export default function HeroSection() {
   const [copied, setCopied] = useState(false);
+  const glassRef = useRef(null);
+
+  useEffect(() => {
+    const el = glassRef.current;
+    if (!el) return undefined;
+
+    const canReflect = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
+    );
+    if (!canReflect.matches) return undefined;
+
+    let rafId = 0;
+    let relX = 0;
+    let relY = 0;
+    let lit = false;
+
+    const draw = () => {
+      rafId = 0;
+      el.style.setProperty('--lg-x', `${relX}px`);
+      el.style.setProperty('--lg-y', `${relY}px`);
+      if (!lit) {
+        lit = true;
+        el.classList.add('is-lit');
+      }
+    };
+
+    const handlePointerMove = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const rect = el.getBoundingClientRect();
+      relX = e.clientX - rect.left;
+      relY = e.clientY - rect.top;
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(draw);
+      }
+    };
+
+    const handlePointerLeave = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      lit = false;
+      el.classList.remove('is-lit');
+    };
+
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', handlePointerLeave);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('pointermove', handlePointerMove);
+      document.documentElement.removeEventListener('pointerleave', handlePointerLeave);
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -125,13 +179,6 @@ export default function HeroSection() {
                 </span>
                 Watch Intro
               </a>
-              <a
-                href="#certificate-album"
-                className="hero-social-link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-sm font-medium sm:min-h-0"
-              >
-                <Award size={15} />
-                Certificates
-              </a>
             </div>
 
             {/* Social Strip */}
@@ -168,22 +215,18 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Right Column (40%) — Single-border backlit portrait frame */}
+          {/* Right Column (40%) — Apple Liquid Glass portrait frame */}
           <div className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end">
             <div
-              className="relative aspect-[3/4] w-full max-w-[160px] overflow-hidden rounded-2xl border sm:max-w-[272px]"
-              style={{
-                backgroundColor: 'var(--portrait-frame-bg)',
-                borderColor: 'var(--portrait-frame-border)',
-                boxShadow: 'inset 0 1px 0 var(--portrait-frame-highlight), var(--shadow-card)',
-              }}
+              ref={glassRef}
+              className="liquid-glass relative aspect-[3/4] w-full max-w-[160px] overflow-hidden rounded-2xl sm:max-w-[272px]"
             >
               {/* Subtle #2563EB backlight behind shoulders */}
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
                   background:
-                    'radial-gradient(circle at 50% 40%, rgba(37, 99, 235, 0.22), transparent 68%)',
+                    'radial-gradient(circle at 50% 40%, var(--portrait-backlight), transparent 68%)',
                 }}
                 aria-hidden="true"
               />
@@ -209,6 +252,9 @@ export default function HeroSection() {
                 }}
                 aria-hidden="true"
               />
+
+              {/* Top-edge Liquid Glass sheen */}
+              <div className="liquid-glass__sheen" aria-hidden="true" />
             </div>
           </div>
         </div>
@@ -228,7 +274,7 @@ export default function HeroSection() {
                 >
                   {card.title}
                 </p>
-                <p className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--text-muted)' }}>
+                <p className="mt-0.5 text-xs leading-snug" style={{ color: 'var(--text-secondary)' }}>
                   {card.subtitle}
                 </p>
               </div>

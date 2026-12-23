@@ -103,7 +103,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
 
       {/* Caption pill */}
       <span
-        className="pointer-events-none absolute left-2.5 top-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-sm"
+        className="pointer-events-none absolute left-2.5 top-2.5 rounded-full border px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]"
         style={{
           backgroundColor: 'rgba(9, 13, 22, 0.78)',
           borderColor: 'rgba(148, 163, 184, 0.28)',
@@ -115,7 +115,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
 
       {/* Zoom hint icon */}
       <span
-        className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-80 backdrop-blur-sm transition-opacity md:opacity-0 md:group-hover:opacity-100"
+        className="pointer-events-none absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full border border-slate-400/25 bg-slate-950/65 text-slate-200 opacity-80 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] transition-opacity md:opacity-0 md:group-hover:opacity-100"
         aria-hidden="true"
       >
         <Maximize2 size={13} />
@@ -126,7 +126,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
         type="button"
         onClick={prev}
         aria-label={`Previous ${title} screenshot`}
-        className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600 md:h-7 md:w-7"
+        className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors hover:bg-blue-600 md:h-7 md:w-7"
       >
         <ChevronLeft size={16} />
       </button>
@@ -134,7 +134,7 @@ function ProjectSlideshow({ slides, title, onZoom }) {
         type="button"
         onClick={next}
         aria-label={`Next ${title} screenshot`}
-        className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-sm transition-colors hover:bg-blue-600 md:h-7 md:w-7"
+        className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-400/30 bg-slate-950/75 text-white backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-colors hover:bg-blue-600 md:h-7 md:w-7"
       >
         <ChevronRight size={16} />
       </button>
@@ -218,7 +218,7 @@ function ImageLightbox({ data, onClose, onChangeIndex }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -301,7 +301,7 @@ function VideoModal({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

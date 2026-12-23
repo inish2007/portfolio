@@ -3,7 +3,7 @@ import { ArrowUp, Mail } from 'lucide-react';
 import Navbar from './components/Navbar';
 import RecruiterView from './components/RecruiterView';
 import IntroReelSection from './components/IntroReelSection';
-import GridSpotlight from './components/GridSpotlight';
+import EngineeringBackground from './components/EngineeringBackground';
 import HeroSection from './sections/HeroSection';
 import ProjectsSection from './sections/ProjectsSection';
 import SkillsSection from './sections/SkillsSection';
@@ -149,10 +149,10 @@ export default function App() {
 
   return (
     <div
-      className={`relative isolate min-h-dvh md:min-h-[100svh] ${recruiterView ? '' : 'bg-page-grid'}`}
-      style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
+      className="relative isolate min-h-dvh md:min-h-[100svh]"
+      style={{ color: 'var(--text-primary)' }}
     >
-      {!recruiterView && <GridSpotlight />}
+      {!recruiterView && <EngineeringBackground />}
 
       <Navbar
         activeSection={activeSection}

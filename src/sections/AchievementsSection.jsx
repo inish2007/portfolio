@@ -77,7 +77,7 @@ function CertificateModal({ certs, index, onClose, onChangeIndex }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -116,8 +116,8 @@ function CertificateModal({ certs, index, onClose, onChangeIndex }) {
 
         {cert.image && (
           <div
-            className="relative mt-5 flex touch-pan-y justify-center overflow-hidden rounded-xl border bg-slate-950/40 p-2"
-            style={{ borderColor: 'var(--border-subtle)' }}
+            className="relative mt-5 flex touch-pan-y justify-center overflow-hidden rounded-xl border p-2"
+            style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
